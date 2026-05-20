@@ -1,0 +1,3381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOUBNA KHATTA — Guide Régional 1ère Bac Lettres 2026 · Rabat-Salé-Kénitra</title>
+<meta name="description" content="Plateforme éditoriale de révision pour l'Examen Régional 1ère Bac Lettres 2026 — Rabat-Salé-Kénitra. La Boîte à merveilles, Le Dernier Jour d'un Condamné, Antigone, Langue Française, التربية الإسلامية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================
+   DESIGN SYSTEM — Editorial Dark Luxe
+   ============================================ */
+:root{
+  --bg-0:#070708;
+  --bg-1:#0c0c10;
+  --bg-2:#13131a;
+  --bg-3:#1a1a23;
+  --surface:rgba(255,255,255,0.025);
+  --surface-2:rgba(255,255,255,0.045);
+  --surface-3:rgba(255,255,255,0.07);
+  --border:rgba(255,255,255,0.08);
+  --border-strong:rgba(255,255,255,0.16);
+  --text:#f3eee5;
+  --text-2:#c9c4ba;
+  --text-3:#7a7a82;
+  --text-4:#4a4a52;
+  --gold:#d4a574;
+  --gold-2:#f0c997;
+  --gold-deep:#9c7a4d;
+  --crimson:#c8425a;
+  --crimson-deep:#7a1f30;
+  --ocean:#4a7a9d;
+  --ocean-deep:#1f3a52;
+  --sand:#c9a76f;
+  --olive:#6b7a4f;
+  --green-ok:#4ac38a;
+  --red-err:#e25c5c;
+  --radius:18px;
+  --radius-lg:28px;
+  --ease:cubic-bezier(0.22,0.61,0.36,1);
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+  --shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+  --serif:"Fraunces", "Cormorant Garamond", Georgia, serif;
+  --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono:"Space Grotesk", "JetBrains Mono", monospace;
+  --arab:"Cairo", "Amiri", system-ui;
+  --arab-serif:"Amiri", serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{
+  background:var(--bg-0);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:15.5px;
+  line-height:1.65;
+  overflow-x:hidden;
+  cursor:none;
+  font-feature-settings:"ss01","cv11";
+}
+@media (max-width:900px){body{cursor:auto}}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none;transition:color .3s var(--ease)}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+ul,ol{list-style:none}
+::selection{background:var(--gold);color:#0a0a0a}
+
+/* ============================================
+   CUSTOM CURSOR
+   ============================================ */
+.cursor-dot,.cursor-ring{
+  position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);will-change:transform;
+}
+.cursor-dot{
+  width:6px;height:6px;background:var(--gold);
+  border-radius:50%;
+  transition:transform .12s linear,background .3s var(--ease);
+}
+.cursor-ring{
+  width:38px;height:38px;border:1px solid rgba(212,165,116,0.5);
+  border-radius:50%;
+  transition:transform .25s var(--ease-out),width .3s var(--ease),height .3s var(--ease),border-color .3s var(--ease);
+}
+.cursor-ring.hover{width:64px;height:64px;border-color:var(--gold-2);background:rgba(212,165,116,0.06)}
+.cursor-dot.hover{transform:translate(-50%,-50%) scale(0)}
+.cursor-text{
+  position:fixed;pointer-events:none;z-index:9999;
+  font-family:var(--mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--bg-0);background:var(--gold);padding:6px 10px;border-radius:999px;
+  opacity:0;transform:translate(-50%,calc(-50% + 44px));transition:opacity .25s var(--ease);
+}
+.cursor-text.show{opacity:1}
+@media (max-width:900px){.cursor-dot,.cursor-ring,.cursor-text{display:none}}
+
+/* ============================================
+   READING PROGRESS
+   ============================================ */
+.reading-progress{
+  position:fixed;top:0;left:0;width:100%;height:2px;z-index:200;
+  background:transparent;
+}
+.reading-progress span{
+  display:block;height:100%;width:0;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold-2),var(--crimson));
+  transition:width .15s linear;
+}
+
+/* ============================================
+   THREE.JS CANVAS WRAPPER
+   ============================================ */
+#bg-canvas{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.55;
+}
+.noise{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.04;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='1'/></svg>");
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 42px;
+  background:linear-gradient(180deg,rgba(7,7,8,0.85) 0%,rgba(7,7,8,0) 100%);
+  backdrop-filter:blur(0px);
+  transition:padding .35s var(--ease),background .35s var(--ease),backdrop-filter .35s var(--ease);
+}
+.nav.scrolled{
+  padding:16px 42px;
+  background:rgba(7,7,8,0.72);
+  backdrop-filter:blur(20px) saturate(140%);
+  border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold-deep) 100%);
+  display:grid;place-items:center;
+  font-family:var(--serif);font-weight:600;font-size:16px;color:#0a0a0a;
+  letter-spacing:0.02em;
+  box-shadow:0 6px 24px rgba(212,165,116,0.35);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-text strong{font-family:var(--serif);font-weight:500;font-size:14px;letter-spacing:0.02em}
+.brand-text small{font-family:var(--mono);font-size:9.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-3)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{
+  position:relative;padding:8px 14px;border-radius:999px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--text-2);transition:all .3s var(--ease);
+}
+.nav-links a:hover{color:var(--gold-2);background:var(--surface)}
+.nav-links a.rtl{font-family:var(--arab);font-size:13px;letter-spacing:0;text-transform:none}
+.nav-cta{
+  padding:10px 18px;border-radius:999px;
+  border:1px solid var(--border-strong);
+  font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gold-2);
+  transition:all .3s var(--ease);
+}
+.nav-cta:hover{background:var(--gold);color:#0a0a0a;border-color:var(--gold)}
+.menu-toggle{display:none}
+@media (max-width:1100px){
+  .nav-links{display:none}
+  .nav{padding:18px 22px}
+  .menu-toggle{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid var(--border);font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase}
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero{
+  position:relative;z-index:2;
+  min-height:100vh;
+  display:grid;
+  grid-template-rows:1fr auto;
+  padding:140px 42px 60px;
+  overflow:hidden;
+}
+.hero-bg-grad{
+  position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(60% 50% at 15% 30%, rgba(212,165,116,0.16), transparent 60%),
+    radial-gradient(50% 60% at 85% 70%, rgba(200,66,90,0.12), transparent 65%),
+    radial-gradient(40% 40% at 50% 100%, rgba(74,122,157,0.1), transparent 70%);
+}
+.hero-inner{
+  display:grid;
+  grid-template-columns:1.2fr 0.95fr;
+  gap:80px;
+  align-items:center;
+  max-width:1480px;margin:0 auto;width:100%;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:8px 16px 8px 8px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-2);
+  margin-bottom:32px;
+}
+.hero-eyebrow b{
+  display:inline-block;padding:4px 10px;border-radius:999px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#0a0a0a;font-weight:700;
+}
+.hero h1{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(64px,11vw,168px);
+  line-height:0.88;letter-spacing:-0.04em;
+  margin-bottom:32px;
+}
+.hero h1 .ital{font-style:italic;font-weight:400;background:linear-gradient(120deg,var(--gold-2),var(--gold),var(--crimson));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block}
+.hero-sub{
+  font-family:var(--serif);font-weight:300;font-style:italic;
+  font-size:clamp(17px,1.6vw,22px);line-height:1.5;
+  color:var(--text-2);max-width:560px;margin-bottom:36px;
+}
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:10px;margin-bottom:42px;
+}
+.hero-meta span{
+  padding:8px 14px;border-radius:999px;background:var(--surface);
+  border:1px solid var(--border);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-2);
+}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:16px 26px;border-radius:999px;
+  font-family:var(--mono);font-size:12px;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;
+  transition:all .35s var(--ease);
+  position:relative;overflow:hidden;
+}
+.btn.primary{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-deep) 100%);color:#0a0a0a}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(212,165,116,0.4)}
+.btn.ghost{border:1px solid var(--border-strong);color:var(--text)}
+.btn.ghost:hover{background:var(--surface-2);border-color:var(--gold)}
+.btn .arrow{display:inline-block;transition:transform .35s var(--ease)}
+.btn:hover .arrow{transform:translateX(4px)}
+
+.hero-books{
+  position:relative;height:560px;
+  display:grid;place-items:center;
+}
+.hero-books .orb{
+  position:absolute;border-radius:50%;filter:blur(60px);opacity:0.35;
+}
+.hero-books .orb.gold{width:340px;height:340px;background:radial-gradient(circle,var(--gold) 0%,transparent 70%);top:10%;left:8%;animation:float1 12s ease-in-out infinite}
+.hero-books .orb.crimson{width:300px;height:300px;background:radial-gradient(circle,var(--crimson) 0%,transparent 70%);bottom:8%;right:5%;animation:float2 14s ease-in-out infinite}
+.hero-books .orb.ocean{width:260px;height:260px;background:radial-gradient(circle,var(--ocean) 0%,transparent 70%);top:40%;right:30%;animation:float3 16s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-30px)}}
+@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,40px)}}
+@keyframes float3{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,30px)}}
+
+.book{
+  position:absolute;width:240px;height:340px;border-radius:6px;overflow:hidden;
+  box-shadow:0 40px 80px -10px rgba(0,0,0,0.7),0 0 0 1px rgba(255,255,255,0.06);
+  transition:transform .8s var(--ease-out);
+  transform-style:preserve-3d;
+}
+.book img{width:100%;height:100%;object-fit:cover;display:block}
+.book::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(255,255,255,0.18) 0%,transparent 40%,transparent 60%,rgba(0,0,0,0.4) 100%);
+}
+.book.b1{left:6%;top:14%;transform:rotate(-12deg) translateZ(0);width:220px;height:310px;z-index:1}
+.book.b2{right:6%;top:10%;transform:rotate(10deg) translateZ(0);width:220px;height:310px;z-index:1}
+.book.b3{left:50%;top:50%;transform:translate(-50%,-50%) rotate(-3deg) translateZ(40px);z-index:3}
+.hero-books:hover .book.b1{transform:rotate(-16deg) translate(-12px,-10px)}
+.hero-books:hover .book.b2{transform:rotate(14deg) translate(12px,-10px)}
+.hero-books:hover .book.b3{transform:translate(-50%,-52%) rotate(-1deg) scale(1.03)}
+
+.hero-scroll{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:50px;border-top:1px solid var(--border);
+  max-width:1480px;margin:0 auto;width:100%;
+}
+.hero-scroll .meta{display:flex;gap:48px}
+.hero-scroll .meta div{display:flex;flex-direction:column;gap:4px}
+.hero-scroll .meta b{font-family:var(--serif);font-size:24px;font-weight:500}
+.hero-scroll .meta span{font-family:var(--mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-3)}
+.scroll-cue{
+  display:flex;align-items:center;gap:14px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-3);
+}
+.scroll-cue .line-d{display:inline-block;width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.scroll-cue .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+
+@media (max-width:1100px){
+  .hero{padding:120px 22px 40px}
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .hero-books{height:380px}
+  .book.b3{width:200px;height:280px}
+  .book.b1,.book.b2{width:170px;height:240px}
+  .hero-scroll{flex-direction:column;gap:24px;align-items:flex-start}
+}
+
+/* ============================================
+   GENERIC SECTION
+   ============================================ */
+.section{
+  position:relative;z-index:2;
+  padding:130px 42px;
+  max-width:1480px;margin:0 auto;
+}
+@media (max-width:1100px){.section{padding:90px 22px}}
+
+.section-head{
+  display:grid;grid-template-columns:1fr auto;gap:60px;
+  align-items:end;margin-bottom:80px;
+}
+.section-head .left{max-width:780px}
+.section-kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold-2);
+  margin-bottom:24px;
+}
+.section-kicker::before{content:"";width:30px;height:1px;background:var(--gold)}
+.section-head h2{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(40px,6vw,84px);line-height:0.95;letter-spacing:-0.025em;
+}
+.section-head h2 i{font-style:italic;font-weight:300}
+.section-head h2 em{font-style:italic;color:var(--gold-2);font-weight:300}
+.section-head p{
+  color:var(--text-2);font-size:16px;line-height:1.7;margin-top:24px;max-width:680px;
+}
+.section-head .right{
+  text-align:right;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-3);
+}
+.section-head .right b{display:block;font-family:var(--serif);font-size:56px;font-weight:300;letter-spacing:-0.02em;color:var(--text);margin-bottom:8px}
+@media (max-width:900px){.section-head{grid-template-columns:1fr;gap:24px}.section-head .right{text-align:left}}
+
+/* ============================================
+   DASHBOARD METRICS
+   ============================================ */
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+}
+@media (max-width:1100px){.dashboard-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.dashboard-grid{grid-template-columns:1fr}}
+.metric{
+  position:relative;padding:32px 28px;border-radius:var(--radius-lg);
+  background:var(--surface);border:1px solid var(--border);
+  overflow:hidden;
+  transition:all .5s var(--ease);
+  min-height:280px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.metric::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 60%,var(--accent,var(--gold)) 200%);
+  opacity:0;transition:opacity .5s var(--ease);
+}
+.metric:hover{transform:translateY(-6px);background:var(--surface-2);border-color:var(--border-strong)}
+.metric:hover::before{opacity:0.12}
+.metric .num{
+  font-family:var(--serif);font-size:96px;font-weight:300;
+  line-height:1;letter-spacing:-0.04em;
+  background:linear-gradient(180deg,var(--text) 0%,var(--text-4) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.metric h3{
+  font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.25;margin:0 0 12px;
+}
+.metric p{font-size:14px;color:var(--text-2);line-height:1.6}
+.metric p[dir="rtl"]{font-family:var(--arab);font-size:15px;line-height:1.85}
+.metric .tag{
+  position:absolute;top:24px;right:24px;
+  width:36px;height:36px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(212,165,116,0.14);color:var(--gold-2);
+  font-family:var(--mono);font-size:11px;font-weight:600;
+}
+.metric.crimson{--accent:var(--crimson)}
+.metric.crimson .tag{background:rgba(200,66,90,0.14);color:#e08698}
+.metric.ocean{--accent:var(--ocean)}
+.metric.ocean .tag{background:rgba(74,122,157,0.16);color:#8cb6d8}
+.metric.olive{--accent:var(--olive)}
+.metric.olive .tag{background:rgba(107,122,79,0.18);color:#b5c089}
+
+/* ============================================
+   INDEX / TOC CARDS
+   ============================================ */
+.toc{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:20px;
+}
+@media (max-width:1200px){.toc{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.toc{grid-template-columns:1fr 1fr}}
+.toc-card{
+  position:relative;
+  padding:24px;
+  border-radius:var(--radius);
+  background:var(--surface);
+  border:1px solid var(--border);
+  min-height:340px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;
+  transition:all .5s var(--ease);
+}
+.toc-card img{
+  width:100%;height:200px;object-fit:cover;border-radius:12px;
+  filter:saturate(0.85) contrast(1.05);transition:all .6s var(--ease);
+}
+.toc-card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.toc-card:hover img{filter:saturate(1) contrast(1.1);transform:scale(1.04)}
+.toc-card .num{font-family:var(--mono);font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-3);margin-top:18px}
+.toc-card strong{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.2;display:block;margin:8px 0 6px}
+.toc-card em{font-style:italic;color:var(--text-2);font-size:13.5px;line-height:1.45}
+.toc-card.no-img{justify-content:flex-start;padding-top:36px}
+.toc-card.no-img::before{
+  content:attr(data-icon);
+  font-family:var(--serif);font-size:80px;font-weight:300;color:var(--gold-deep);
+  display:block;margin-bottom:24px;line-height:0.8;
+}
+.toc-card.rtl{direction:rtl}
+.toc-card.rtl strong{font-family:var(--arab);font-weight:700}
+.toc-card.rtl em{font-family:var(--arab);font-style:normal}
+
+/* ============================================
+   WORK SECTIONS (NOVELS)
+   ============================================ */
+.work{
+  position:relative;
+  padding:130px 42px;
+  border-top:1px solid var(--border);
+  max-width:1480px;margin:0 auto;
+}
+@media (max-width:1100px){.work{padding:90px 22px}}
+
+.work-hero{
+  display:grid;grid-template-columns:1.3fr 0.85fr;gap:60px;
+  margin-bottom:100px;align-items:center;
+}
+.work-hero .left{position:relative}
+.work-hero .left .work-num{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:14px;margin-bottom:28px;
+}
+.work-hero .left .work-num::before{content:"";width:36px;height:1px;background:var(--gold)}
+.work-hero h2{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(54px,8vw,118px);line-height:0.9;letter-spacing:-0.035em;margin-bottom:28px;
+}
+.work-hero h2 i{font-style:italic;font-weight:300}
+.work-hero .lead{
+  font-family:var(--serif);font-weight:300;font-style:italic;
+  font-size:22px;line-height:1.5;color:var(--text-2);max-width:560px;
+}
+.work-hero .right{position:relative;display:grid;place-items:center;height:520px}
+.work-hero .cover{
+  width:300px;height:430px;border-radius:8px;overflow:hidden;
+  box-shadow:0 50px 80px -20px rgba(0,0,0,0.7),0 0 0 1px var(--border);
+  transform:rotate(-3deg);
+}
+.work-hero .cover img{width:100%;height:100%;object-fit:cover}
+.work-hero .author-bubble{
+  position:absolute;bottom:30px;right:0;
+  display:flex;align-items:center;gap:14px;
+  padding:14px 22px 14px 14px;border-radius:999px;
+  background:var(--surface-2);backdrop-filter:blur(20px);
+  border:1px solid var(--border-strong);
+}
+.work-hero .author-bubble .photo{
+  width:48px;height:48px;border-radius:50%;overflow:hidden;flex-shrink:0;
+  background:linear-gradient(135deg,var(--gold-deep),var(--crimson-deep));
+  display:grid;place-items:center;font-family:var(--serif);font-weight:500;
+}
+.work-hero .author-bubble .photo img{width:100%;height:100%;object-fit:cover}
+.work-hero .author-bubble div{display:flex;flex-direction:column;line-height:1.2}
+.work-hero .author-bubble small{font-family:var(--mono);font-size:9.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-3)}
+.work-hero .author-bubble b{font-family:var(--serif);font-size:15px;font-weight:500}
+@media (max-width:900px){.work-hero{grid-template-columns:1fr;gap:30px}.work-hero .right{height:420px}.work-hero .cover{width:240px;height:340px}}
+
+/* Identity row */
+.identity-row{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:0;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  margin-bottom:80px;
+}
+.identity-row div{
+  padding:24px 22px;border-right:1px solid var(--border);
+  display:flex;flex-direction:column;gap:8px;
+}
+.identity-row div:last-child{border-right:none}
+.identity-row small{font-family:var(--mono);font-size:9.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-3)}
+.identity-row strong{font-family:var(--serif);font-weight:500;font-size:18px;line-height:1.25}
+@media (max-width:900px){.identity-row{grid-template-columns:1fr 1fr}.identity-row div{border-bottom:1px solid var(--border)}.identity-row div:nth-child(2n){border-right:none}}
+
+/* Subhead */
+.sub-head{
+  display:flex;align-items:center;gap:18px;
+  margin-bottom:36px;
+}
+.sub-head .sub-num{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);
+}
+.sub-head h3{
+  font-family:var(--serif);font-weight:400;font-size:42px;line-height:1;letter-spacing:-0.02em;
+}
+.sub-head h3 i{font-style:italic;font-weight:300}
+.sub-head .line-d{flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent);max-width:280px}
+
+/* Two col panels (context + résumé général) */
+.two-col{
+  display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:80px;
+}
+@media (max-width:900px){.two-col{grid-template-columns:1fr}}
+.glass{
+  padding:36px;border-radius:var(--radius-lg);
+  background:var(--surface);border:1px solid var(--border);
+  backdrop-filter:blur(20px);
+  transition:all .4s var(--ease);
+}
+.glass:hover{background:var(--surface-2);border-color:var(--border-strong)}
+.glass h4{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.25;margin-bottom:14px}
+.glass p{color:var(--text-2);font-size:15px;line-height:1.75;margin-bottom:12px}
+.glass p:last-child{margin-bottom:0}
+.glass strong{color:var(--gold-2);font-weight:600}
+.glass ul{margin-top:10px}
+.glass ul li{position:relative;padding-left:22px;color:var(--text-2);font-size:14.5px;line-height:1.7;margin-bottom:6px}
+.glass ul li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:1px;background:var(--gold)}
+
+/* Accordion (chapter résumés) */
+.accordion{
+  display:flex;flex-direction:column;gap:0;
+  border-top:1px solid var(--border);
+}
+.accordion details{
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+  transition:background .4s var(--ease);
+}
+.accordion details:hover{background:rgba(255,255,255,0.015)}
+.accordion details[open]{background:rgba(255,255,255,0.025)}
+.accordion summary{
+  list-style:none;cursor:pointer;
+  padding:26px 0;
+  display:grid;grid-template-columns:100px 1fr auto;gap:28px;align-items:center;
+  transition:all .35s var(--ease);
+}
+.accordion summary::-webkit-details-marker{display:none}
+.accordion summary .num{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-deep);
+  transition:color .3s var(--ease);
+}
+.accordion details[open] summary .num{color:var(--gold-2)}
+.accordion summary .title{
+  font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.25;letter-spacing:-0.01em;
+  transition:transform .4s var(--ease);
+}
+.accordion details[open] summary .title{transform:translateX(8px)}
+.accordion summary .plus{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--border);
+  display:grid;place-items:center;
+  font-family:var(--mono);font-size:16px;font-weight:400;color:var(--text-2);
+  transition:all .4s var(--ease);
+}
+.accordion details[open] summary .plus{background:var(--gold);color:#0a0a0a;border-color:var(--gold);transform:rotate(45deg)}
+.accordion .panel{
+  padding:0 0 36px 128px;
+  font-size:15.5px;line-height:1.85;color:var(--text-2);
+  max-width:920px;
+}
+.accordion .panel p{margin-bottom:14px}
+.accordion .panel strong{color:var(--text);font-weight:600}
+.accordion .panel em{color:var(--gold-2);font-style:italic}
+.accordion .panel blockquote{
+  margin:18px 0;padding:14px 0 14px 20px;
+  border-left:2px solid var(--gold);
+  font-family:var(--serif);font-style:italic;font-size:17px;color:var(--text);
+}
+@media (max-width:700px){
+  .accordion summary{grid-template-columns:auto 1fr auto;gap:14px}
+  .accordion summary .num{font-size:10px}
+  .accordion summary .title{font-size:18px}
+  .accordion .panel{padding-left:0;padding-bottom:28px}
+}
+
+/* Character flip cards */
+.chars{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px;
+}
+@media (max-width:1100px){.chars{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.chars{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.chars{grid-template-columns:1fr}}
+.flip{
+  perspective:1200px;height:260px;cursor:pointer;
+}
+.flip-inner{
+  position:relative;width:100%;height:100%;
+  transition:transform .8s var(--ease-out);
+  transform-style:preserve-3d;
+}
+.flip.active .flip-inner,.flip:hover .flip-inner{transform:rotateY(180deg)}
+.flip-face{
+  position:absolute;inset:0;
+  padding:24px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--border);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;
+}
+.flip-front{
+  background:linear-gradient(160deg,var(--surface) 0%,var(--surface-2) 100%);
+}
+.flip-front .role{font-family:var(--mono);font-size:9.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-2)}
+.flip-front .name{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.1;letter-spacing:-0.01em;margin-top:auto}
+.flip-front .hint{font-family:var(--mono);font-size:9.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-3);margin-top:12px;display:flex;align-items:center;gap:8px}
+.flip-front .hint::after{content:"↻"}
+.flip-back{
+  background:linear-gradient(160deg,#1a1015 0%,#0e0a0c 100%);
+  border-color:rgba(212,165,116,0.2);
+  transform:rotateY(180deg);
+}
+.flip-back .name-s{font-family:var(--serif);font-weight:500;font-size:18px;color:var(--gold-2);margin-bottom:12px}
+.flip-back p{font-size:13px;line-height:1.7;color:var(--text-2)}
+.flip-back ul{margin-top:10px}
+.flip-back ul li{font-size:12.5px;color:var(--text-2);padding-left:14px;position:relative;line-height:1.6;margin-bottom:4px}
+.flip-back ul li::before{content:"·";color:var(--gold);position:absolute;left:4px;top:-2px;font-size:18px}
+
+/* Themes + quote grid */
+.themes-grid{
+  display:grid;grid-template-columns:1.1fr 0.9fr;gap:28px;margin-top:60px;
+}
+@media (max-width:900px){.themes-grid{grid-template-columns:1fr}}
+.themes-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--border)}
+.theme-row{
+  display:grid;grid-template-columns:50px 1fr;gap:24px;
+  padding:22px 0;border-bottom:1px solid var(--border);
+  align-items:start;
+}
+.theme-row .n{font-family:var(--mono);font-size:11px;color:var(--gold-deep);letter-spacing:0.15em}
+.theme-row h5{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;margin-bottom:8px}
+.theme-row p{font-size:14px;line-height:1.65;color:var(--text-2)}
+.theme-row blockquote{
+  display:inline-block;margin-top:10px;
+  font-family:var(--serif);font-style:italic;font-size:15px;color:var(--gold-2);
+  border-left:2px solid var(--gold);padding-left:14px;
+}
+.quote-stack{display:flex;flex-direction:column;gap:18px}
+.quote-card{
+  padding:30px;border-radius:var(--radius);
+  background:linear-gradient(160deg,rgba(212,165,116,0.06),rgba(200,66,90,0.04));
+  border:1px solid rgba(212,165,116,0.18);
+  position:relative;overflow:hidden;
+}
+.quote-card::before{
+  content:"\201C";position:absolute;top:-30px;left:14px;
+  font-family:var(--serif);font-size:160px;color:rgba(212,165,116,0.12);line-height:1;
+}
+.quote-card q{
+  display:block;font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.4;color:var(--text);
+  margin-bottom:14px;position:relative;
+}
+.quote-card cite{font-family:var(--mono);font-size:10.5px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-2);font-style:normal}
+
+/* Figures interactive table */
+.fig-table{
+  margin-top:50px;border-radius:var(--radius-lg);overflow:hidden;
+  border:1px solid var(--border);background:var(--surface);
+}
+.fig-table .head{
+  display:grid;grid-template-columns:60px 1fr 200px 1fr;gap:20px;
+  padding:20px 28px;background:rgba(255,255,255,0.025);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-3);
+  border-bottom:1px solid var(--border);
+}
+.fig-row{
+  display:grid;grid-template-columns:60px 1fr 200px 1fr;gap:20px;
+  padding:20px 28px;border-bottom:1px solid var(--border);
+  transition:background .3s var(--ease);align-items:center;
+}
+.fig-row:hover{background:rgba(212,165,116,0.04)}
+.fig-row:last-child{border-bottom:none}
+.fig-row .n{font-family:var(--mono);font-size:11px;color:var(--gold-deep);letter-spacing:0.1em}
+.fig-row .ex{font-family:var(--serif);font-style:italic;font-size:15.5px;line-height:1.45;color:var(--text)}
+.fig-row .name{font-family:var(--mono);font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold-2);font-weight:600}
+.fig-row .effect{font-size:13.5px;color:var(--text-2);line-height:1.55}
+@media (max-width:900px){
+  .fig-table .head{display:none}
+  .fig-row{grid-template-columns:1fr;gap:8px;padding:18px}
+  .fig-row .name{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(212,165,116,0.12);width:fit-content}
+}
+
+/* Exam questions / probables (Q&A panels) */
+.qa-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:60px;
+}
+@media (max-width:900px){.qa-grid{grid-template-columns:1fr}}
+.qa-card{
+  padding:36px;border-radius:var(--radius-lg);
+  background:var(--surface);border:1px solid var(--border);
+  position:relative;
+}
+.qa-card .label{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:6px 12px;border-radius:999px;
+  background:rgba(212,165,116,0.12);color:var(--gold-2);
+  font-family:var(--mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;
+  margin-bottom:18px;
+}
+.qa-card.crimson .label{background:rgba(200,66,90,0.14);color:#e08698}
+.qa-card.ocean .label{background:rgba(74,122,157,0.18);color:#8cb6d8}
+.qa-card h5{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.3;margin-bottom:18px}
+.qa-card .q{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.55;color:var(--gold-2);margin-bottom:18px;border-left:2px solid var(--gold);padding-left:16px}
+.qa-card .plan{margin-top:18px}
+.qa-card .plan strong{display:block;font-family:var(--mono);font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:8px;margin-top:18px}
+.qa-card .plan p{font-size:14px;line-height:1.7;color:var(--text-2);margin-bottom:8px}
+.qa-card .plan ul li{position:relative;padding-left:18px;font-size:13.5px;color:var(--text-2);line-height:1.7;margin-bottom:6px}
+.qa-card .plan ul li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:1px;background:var(--gold)}
+
+/* Method strip */
+.method-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  margin-top:60px;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;
+}
+.method-strip div{
+  padding:30px;border-right:1px solid var(--border);
+  background:var(--surface);
+}
+.method-strip div:last-child{border-right:none}
+.method-strip .step-n{font-family:var(--serif);font-size:42px;font-weight:300;color:var(--gold-deep);line-height:1;margin-bottom:14px}
+.method-strip h6{font-family:var(--serif);font-weight:500;font-size:17px;margin-bottom:8px}
+.method-strip p{font-size:13.5px;color:var(--text-2);line-height:1.65}
+@media (max-width:900px){.method-strip{grid-template-columns:1fr 1fr}.method-strip div{border-bottom:1px solid var(--border)}}
+
+/* Background tint per work */
+#boite{background:linear-gradient(180deg,transparent 0%,rgba(201,167,111,0.025) 50%,transparent 100%)}
+#condamne{background:linear-gradient(180deg,transparent 0%,rgba(74,122,157,0.03) 50%,transparent 100%)}
+#antigone{background:linear-gradient(180deg,transparent 0%,rgba(200,66,90,0.03) 50%,transparent 100%)}
+
+/* Antigone band marker */
+.priority-banner{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:8px 16px;border-radius:999px;
+  background:linear-gradient(135deg,var(--crimson) 0%,var(--crimson-deep) 100%);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;font-weight:600;
+  color:#fff;
+  margin-bottom:20px;
+  box-shadow:0 10px 30px rgba(200,66,90,0.35);
+}
+.priority-banner::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 2s ease-in-out infinite}
+
+/* Production écrite block */
+.pe-block{
+  margin-top:80px;padding:48px;border-radius:var(--radius-lg);
+  background:linear-gradient(160deg,rgba(212,165,116,0.05) 0%,rgba(212,165,116,0.015) 100%);
+  border:1px solid rgba(212,165,116,0.18);
+}
+.pe-block h4{font-family:var(--serif);font-weight:400;font-size:32px;margin-bottom:18px;letter-spacing:-0.015em}
+.pe-block h4 i{font-style:italic;color:var(--gold-2)}
+.pe-block .pe-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:32px}
+@media (max-width:900px){.pe-block{padding:30px}.pe-block .pe-grid{grid-template-columns:1fr}}
+.pe-subject{padding:28px;border-radius:var(--radius);background:rgba(255,255,255,0.025);border:1px solid var(--border)}
+.pe-subject .sub-q{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.5;color:var(--text);margin-bottom:18px;border-left:2px solid var(--gold);padding-left:14px}
+.pe-subject .plan-block{margin-top:14px}
+.pe-subject .plan-block strong{display:block;font-family:var(--mono);font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-2);margin:14px 0 8px}
+.pe-subject .plan-block p{font-size:14px;color:var(--text-2);line-height:1.7}
+
+/* ============================================
+   LANGUE SECTION
+   ============================================ */
+.lang-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:60px;
+}
+@media (max-width:900px){.lang-grid{grid-template-columns:1fr}}
+.lang-card{
+  padding:30px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--border);
+}
+.lang-card .lc-num{font-family:var(--mono);font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-2);margin-bottom:12px}
+.lang-card h4{font-family:var(--serif);font-weight:500;font-size:22px;margin-bottom:16px}
+.lang-card p{font-size:14px;color:var(--text-2);line-height:1.65;margin-bottom:10px}
+.lang-card ul li{position:relative;padding-left:18px;font-size:13.5px;color:var(--text-2);line-height:1.7;margin-bottom:6px}
+.lang-card ul li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:1px;background:var(--gold)}
+
+.gram-table{
+  margin-top:30px;border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--border);
+}
+.gram-table table{width:100%;border-collapse:collapse}
+.gram-table th,.gram-table td{
+  padding:16px 22px;text-align:left;border-bottom:1px solid var(--border);font-size:14px;
+}
+.gram-table th{
+  background:rgba(255,255,255,0.04);
+  font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-2);font-weight:600;
+}
+.gram-table td{color:var(--text-2);vertical-align:top}
+.gram-table td.from{color:var(--text-3);font-style:italic}
+.gram-table td.to{color:var(--text);font-weight:500}
+.gram-table tr:last-child td{border-bottom:none}
+.gram-table tr:hover td{background:rgba(212,165,116,0.04)}
+
+/* Quiz */
+.quiz{
+  margin-top:60px;padding:48px;border-radius:var(--radius-lg);
+  background:linear-gradient(160deg,rgba(200,66,90,0.06),rgba(212,165,116,0.04));
+  border:1px solid rgba(212,165,116,0.18);
+}
+.quiz-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;flex-wrap:wrap;gap:18px}
+.quiz-head h4{font-family:var(--serif);font-weight:400;font-size:32px;letter-spacing:-0.015em}
+.quiz-head h4 i{font-style:italic;color:var(--gold-2)}
+.quiz-score{display:flex;align-items:center;gap:14px}
+.quiz-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-3)}
+.quiz-score b{font-family:var(--serif);font-size:32px;font-weight:300;color:var(--gold-2)}
+.quiz-q{
+  padding:34px;border-radius:var(--radius);
+  background:rgba(0,0,0,0.3);border:1px solid var(--border);
+}
+.quiz-counter{font-family:var(--mono);font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:16px}
+.quiz-text{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.45;color:var(--text);margin-bottom:28px}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+@media (max-width:700px){.quiz-opts{grid-template-columns:1fr}}
+.quiz-opts button{
+  padding:16px 22px;border-radius:12px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text-2);
+  font-family:var(--mono);font-size:12px;letter-spacing:0.16em;text-transform:uppercase;
+  text-align:left;transition:all .3s var(--ease);
+}
+.quiz-opts button:hover{background:var(--surface-2);border-color:var(--gold);color:var(--text)}
+.quiz-opts button.correct{background:rgba(74,195,138,0.16);border-color:var(--green-ok);color:var(--green-ok)}
+.quiz-opts button.wrong{background:rgba(226,92,92,0.14);border-color:var(--red-err);color:var(--red-err)}
+.quiz-opts button:disabled{cursor:default}
+.quiz-feedback{
+  padding:18px 22px;border-radius:12px;
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  font-size:14px;line-height:1.6;color:var(--text-2);
+  opacity:0;transform:translateY(8px);transition:all .35s var(--ease);
+  margin-bottom:18px;
+}
+.quiz-feedback.show{opacity:1;transform:translateY(0)}
+.quiz-feedback b{color:var(--gold-2)}
+.quiz-next{
+  padding:14px 26px;border-radius:999px;
+  background:var(--gold);color:#0a0a0a;
+  font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;
+  transition:all .3s var(--ease);
+}
+.quiz-next:hover{background:var(--gold-2);transform:translateY(-2px)}
+.quiz-next:disabled{opacity:0.4;cursor:default;transform:none}
+
+/* ============================================
+   ISLAMIC RTL SECTION
+   ============================================ */
+.islam{
+  direction:rtl;
+  background:linear-gradient(180deg,transparent 0%,rgba(107,122,79,0.03) 50%,transparent 100%);
+  border-top:1px solid var(--border);
+  padding:130px 42px;
+  max-width:1480px;margin:0 auto;
+}
+.islam *{font-family:var(--arab)}
+.islam .section-head{direction:rtl}
+.islam .section-kicker{font-family:var(--mono);font-size:13px;color:var(--gold-2)}
+.islam .section-head h2{font-family:var(--arab-serif);font-weight:700;font-size:clamp(40px,6vw,80px);line-height:1.2}
+.islam .section-head p{font-family:var(--arab);font-size:16.5px;line-height:1.95;color:var(--text-2)}
+
+.madakhil{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:50px;
+}
+@media (max-width:1100px){.madakhil{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.madakhil{grid-template-columns:1fr}}
+.madkhal-tab{
+  padding:22px 18px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--border);
+  cursor:pointer;transition:all .35s var(--ease);
+  text-align:center;
+}
+.madkhal-tab:hover{background:var(--surface-2);border-color:var(--border-strong)}
+.madkhal-tab.active{
+  background:linear-gradient(135deg,rgba(212,165,116,0.18),rgba(212,165,116,0.06));
+  border-color:var(--gold);
+}
+.madkhal-tab .num{font-family:var(--mono);font-size:11px;letter-spacing:0.18em;color:var(--gold-deep);margin-bottom:10px;direction:ltr;display:block}
+.madkhal-tab h4{font-family:var(--arab-serif);font-weight:700;font-size:22px;color:var(--text)}
+.madkhal-tab.active h4{color:var(--gold-2)}
+
+.madkhal-content{
+  padding:48px;border-radius:var(--radius-lg);
+  background:var(--surface);border:1px solid var(--border);
+  min-height:400px;
+}
+.madkhal-pane{display:none}
+.madkhal-pane.active{display:block}
+.madkhal-pane h5{
+  font-family:var(--arab-serif);font-weight:700;font-size:30px;color:var(--gold-2);margin-bottom:14px;
+}
+.madkhal-pane h6{
+  font-family:var(--arab-serif);font-weight:700;font-size:20px;color:var(--text);margin:24px 0 12px;
+}
+.madkhal-pane p{font-family:var(--arab);font-size:16px;line-height:1.95;color:var(--text-2);margin-bottom:14px}
+.madkhal-pane ul{margin-top:8px;margin-bottom:18px}
+.madkhal-pane ul li{position:relative;padding-right:22px;font-family:var(--arab);font-size:15.5px;line-height:1.95;color:var(--text-2);margin-bottom:8px}
+.madkhal-pane ul li::before{content:"";position:absolute;right:0;top:14px;width:10px;height:1px;background:var(--gold)}
+.madkhal-pane .aya{
+  display:block;font-family:var(--arab-serif);font-weight:700;font-size:20px;color:var(--gold-2);
+  margin:14px 0;padding:14px 18px;
+  background:rgba(212,165,116,0.08);border-right:3px solid var(--gold);border-radius:8px;
+  line-height:2;
+}
+.madkhal-pane .hadith{
+  display:block;font-family:var(--arab-serif);font-size:18px;color:var(--text);
+  margin:14px 0;padding:14px 18px;
+  background:rgba(74,122,157,0.08);border-right:3px solid var(--ocean);border-radius:8px;
+  line-height:2;
+}
+.madkhal-pane .lesson{margin-top:24px;padding:20px;border-radius:12px;background:rgba(0,0,0,0.2);border:1px solid var(--border)}
+.madkhal-pane .lesson h6{margin-top:0;color:var(--gold-2);font-size:18px}
+
+.wadia{
+  margin-top:60px;padding:48px;border-radius:var(--radius-lg);
+  background:linear-gradient(160deg,rgba(200,66,90,0.06),rgba(74,122,157,0.04));
+  border:1px solid rgba(212,165,116,0.2);
+}
+.wadia .label{
+  display:inline-block;padding:6px 14px;border-radius:999px;
+  background:rgba(200,66,90,0.18);color:#e08698;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;font-weight:600;
+  margin-bottom:18px;direction:ltr;
+}
+.wadia h4{font-family:var(--arab-serif);font-weight:700;font-size:32px;color:var(--text);margin-bottom:18px}
+.wadia p{font-family:var(--arab);font-size:16.5px;line-height:2;color:var(--text-2);margin-bottom:14px}
+.wadia .moqtataf{
+  font-family:var(--arab-serif);font-style:italic;font-size:18px;color:var(--gold-2);
+  padding:18px 22px;border-right:3px solid var(--gold);background:rgba(212,165,116,0.06);
+  border-radius:8px;margin:20px 0;line-height:2;
+}
+.wadia ol li{position:relative;padding-right:30px;font-family:var(--arab);font-size:15.5px;line-height:1.95;color:var(--text-2);margin-bottom:10px;counter-increment:wol}
+.wadia ol{counter-reset:wol;margin-top:14px}
+.wadia ol li::before{content:counter(wol);position:absolute;right:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#0a0a0a;font-family:var(--mono);font-size:11px;font-weight:700;display:grid;place-items:center;direction:ltr}
+
+.probables-2026{
+  margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:18px;
+}
+@media (max-width:800px){.probables-2026{grid-template-columns:1fr}}
+.prob-card{
+  padding:24px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--border);
+}
+.prob-card .pn{font-family:var(--mono);font-size:11px;letter-spacing:0.18em;color:var(--gold-deep);margin-bottom:10px;direction:ltr}
+.prob-card h6{font-family:var(--arab-serif);font-weight:700;font-size:18px;color:var(--text);margin-bottom:8px}
+.prob-card p{font-family:var(--arab);font-size:14.5px;line-height:1.95;color:var(--text-2)}
+
+/* ============================================
+   EXAMS / PLAN
+   ============================================ */
+.exams-table{
+  margin-top:60px;border-radius:var(--radius-lg);overflow:hidden;
+  border:1px solid var(--border);background:var(--surface);
+}
+.exams-table .er-head,.exams-table .er-row{
+  display:grid;grid-template-columns:130px 1fr 1.4fr 0.9fr;gap:20px;
+  padding:20px 28px;
+  align-items:center;border-bottom:1px solid var(--border);
+}
+.exams-table .er-head{
+  background:rgba(255,255,255,0.04);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-3);
+}
+.exams-table .er-row{transition:background .3s var(--ease)}
+.exams-table .er-row:hover{background:rgba(212,165,116,0.04)}
+.exams-table .er-row:last-child{border-bottom:none}
+.exams-table .er-row .yr{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--gold-2)}
+.exams-table .er-row .work{font-family:var(--serif);font-weight:500;font-size:16px;color:var(--text)}
+.exams-table .er-row .desc{font-size:14px;color:var(--text-2);line-height:1.55}
+.exams-table .er-row .tag{
+  display:inline-block;padding:5px 12px;border-radius:999px;
+  background:rgba(212,165,116,0.14);color:var(--gold-2);
+  font-family:var(--mono);font-size:9.5px;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;
+}
+.exams-table .er-row .tag.crimson{background:rgba(200,66,90,0.16);color:#e08698}
+.exams-table .er-row .tag.ocean{background:rgba(74,122,157,0.18);color:#8cb6d8}
+@media (max-width:900px){
+  .exams-table .er-head{display:none}
+  .exams-table .er-row{grid-template-columns:1fr;gap:8px;padding:20px}
+}
+
+.plan-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px;
+}
+@media (max-width:1100px){.plan-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.plan-grid{grid-template-columns:1fr}}
+.plan-card{
+  padding:28px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--border);
+  transition:all .4s var(--ease);
+}
+.plan-card:hover{transform:translateY(-4px);background:var(--surface-2);border-color:var(--gold)}
+.plan-card .pn{font-family:var(--mono);font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.plan-card h5{font-family:var(--serif);font-weight:500;font-size:22px;margin-bottom:12px;line-height:1.25}
+.plan-card p{font-size:13.5px;color:var(--text-2);line-height:1.7}
+
+.day-of{
+  margin-top:60px;display:grid;grid-template-columns:1fr 1fr;gap:28px;
+}
+@media (max-width:900px){.day-of{grid-template-columns:1fr}}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer{
+  position:relative;z-index:2;
+  margin-top:60px;padding:80px 42px 50px;
+  border-top:1px solid var(--border);
+  background:linear-gradient(180deg,transparent 0%,rgba(212,165,116,0.04) 100%);
+}
+.footer-inner{
+  max-width:1480px;margin:0 auto;
+  display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:60px;
+  margin-bottom:60px;
+}
+@media (max-width:900px){.footer-inner{grid-template-columns:1fr;gap:36px}}
+.footer-brand h3{font-family:var(--serif);font-weight:400;font-size:48px;line-height:1;letter-spacing:-0.025em;margin-bottom:14px}
+.footer-brand h3 i{font-style:italic;font-weight:300;background:linear-gradient(120deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.footer-brand p{color:var(--text-2);font-size:15px;line-height:1.7;max-width:420px}
+.footer-col h6{font-family:var(--mono);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-2);margin-bottom:18px}
+.footer-col ul li{padding:6px 0;font-size:14px;color:var(--text-2);transition:color .3s var(--ease)}
+.footer-col ul li a:hover{color:var(--gold-2)}
+.footer-bottom{
+  max-width:1480px;margin:0 auto;
+  padding-top:36px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+}
+.dev-credit{
+  display:flex;align-items:center;gap:20px;
+  padding:14px 24px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border-strong);
+}
+.dev-credit b{font-family:var(--serif);font-weight:500;font-size:15px}
+.dev-credit span{font-family:var(--mono);font-size:11px;letter-spacing:0.15em;color:var(--text-2)}
+.dev-credit span::before{content:"·";color:var(--gold);margin-right:10px}
+.footer-bottom .copy{font-family:var(--mono);font-size:10.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-3)}
+
+/* ============================================
+   REVEAL ANIMATIONS
+   ============================================ */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal-d2{transition-delay:.1s}
+.reveal-d3{transition-delay:.2s}
+.reveal-d4{transition-delay:.3s}
+
+/* utility */
+.spacer-l{height:80px}
+</style>
+</head>
+
+<body>
+
+<!-- Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-text" id="cursorText"></div>
+
+<!-- Reading progress -->
+<div class="reading-progress"><span id="rp"></span></div>
+
+<!-- Three.js background -->
+<canvas id="bg-canvas"></canvas>
+<div class="noise"></div>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <a href="#top" class="brand">
+    <span class="brand-mark">LK</span>
+    <span class="brand-text">
+      <strong>Loubna Khatta</strong>
+      <small>Guide Régional 2026</small>
+    </span>
+  </a>
+  <div class="nav-links">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#boite">La Boîte</a>
+    <a href="#condamne">Hugo</a>
+    <a href="#antigone">Antigone</a>
+    <a href="#langue">Langue</a>
+    <a href="#islam" class="rtl">الإسلامية</a>
+    <a href="#examens">Annales</a>
+    <a href="#plan">Plan</a>
+  </div>
+  <a href="#examens" class="nav-cta">2 h · 20 pts</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-bg-grad"></div>
+  <div class="hero-inner">
+    <div class="hero-copy reveal">
+      <div class="hero-eyebrow"><b>2026</b> Examen Régional · 1ère Bac Lettres · Rabat-Salé-Kénitra</div>
+      <h1>
+        <span class="line"><span>Loubna</span></span>
+        <span class="line"><span class="ital">Khatta</span></span>
+      </h1>
+      <p class="hero-sub">
+        Une plateforme éditoriale, sérieuse et élégante pour maîtriser les trois œuvres au programme, la langue française, la production écrite et التربية الإسلامية — pensée pour viser au-delà de 17/20.
+      </p>
+      <div class="hero-meta">
+        <span>Lycée Prince Moulay Abdellah</span>
+        <span>Branche Adab — Lettres</span>
+        <span>Programme MEN</span>
+        <span>Session 2026</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#dashboard" class="btn primary">Commencer la révision <span class="arrow">→</span></a>
+        <a href="#antigone" class="btn ghost">Priorité Antigone <span class="arrow">↘</span></a>
+      </div>
+    </div>
+    <div class="hero-books reveal reveal-d2">
+      <div class="orb gold"></div>
+      <div class="orb crimson"></div>
+      <div class="orb ocean"></div>
+      <div class="book b1"><img src="boit.png" alt="La Boîte à merveilles — Ahmed Sefrioui"></div>
+      <div class="book b2"><img src="Le Dernier jour d'un condamne.png" alt="Le Dernier Jour d'un Condamné — Victor Hugo"></div>
+      <div class="book b3"><img src="antigonephotos.jpg" alt="Antigone — Jean Anouilh"></div>
+    </div>
+  </div>
+  <div class="hero-scroll reveal reveal-d3">
+    <div class="meta">
+      <div><b>03</b><span>Œuvres au programme</span></div>
+      <div><b>05</b><span>مداخل التربية الإسلامية</span></div>
+      <div><b>12</b><span>Figures de style</span></div>
+      <div><b>49</b><span>Chapitres analysés</span></div>
+    </div>
+    <div class="scroll-cue"><span class="dot"></span><span class="line-d"></span>Faire défiler</div>
+  </div>
+</header>
+
+<main>
+
+<!-- DASHBOARD -->
+<section class="section" id="dashboard">
+  <div class="section-head">
+    <div class="left">
+      <div class="section-kicker reveal">Dashboard · Priorités</div>
+      <h2 class="reveal">Les <i>priorités</i> qui comptent <em>vraiment</em></h2>
+      <p class="reveal reveal-d2">Synthèse stratégique basée sur l'historique 2013-2024 de l'Académie Rabat-Salé-Kénitra : rotation des œuvres, format quasi-invariant de l'épreuve, automatismes de langue récurrents et vigilance pour la وضعية مشكلة d'éducation islamique.</p>
+    </div>
+    <div class="right reveal reveal-d3">
+      <b>2h</b>
+      <span>Français · 20 pts</span>
+      <span style="margin-top:14px;display:block">1h30 · Éducation islamique</span>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <article class="metric crimson reveal">
+      <span class="tag">01</span>
+      <div class="num">A</div>
+      <div>
+        <h3>Antigone — priorité maximale</h3>
+        <p>Œuvre la moins testée à Rabat-Salé-Kénitra depuis 2014. Statistiquement, c'est la plus forte probabilité pour 2026. Maîtriser le face-à-face Antigone/Créon.</p>
+      </div>
+    </article>
+    <article class="metric ocean reveal reveal-d2">
+      <span class="tag">02</span>
+      <div class="num">10+10</div>
+      <div>
+        <h3>Format invariant depuis 2013</h3>
+        <p>10 pts pour l'étude de texte (10 questions ordre fixe), 10 pts pour la production écrite (20–30 lignes, plan dialectique).</p>
+      </div>
+    </article>
+    <article class="metric reveal reveal-d3">
+      <span class="tag">03</span>
+      <div class="num">3</div>
+      <div>
+        <h3>Trois automatismes de langue</h3>
+        <p>Discours direct → indirect, figure de style + effet, champ lexical / sentiment. Reviennent presque chaque année.</p>
+      </div>
+    </article>
+    <article class="metric olive reveal reveal-d4">
+      <span class="tag">04</span>
+      <div class="num" style="font-size:64px">وضعية</div>
+      <div>
+        <h3 dir="rtl" lang="ar" style="font-family:var(--arab-serif);text-align:right">المداخل الخمسة</h3>
+        <p dir="rtl" lang="ar">النجاح يتطلب ربط الوضعية بعدة مداخل: التزكية، الاقتداء، الاستجابة، القسط، الحكمة، مع الاستشهاد بآيات أو أحاديث وربطها بالواقع.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- INDEX -->
+<section class="section" id="index" style="padding-top:0">
+  <div class="section-head">
+    <div class="left">
+      <div class="section-kicker reveal">Index</div>
+      <h2 class="reveal">Choisir un <i>dossier</i></h2>
+    </div>
+  </div>
+  <div class="toc">
+    <a href="#boite" class="toc-card reveal" data-cursor="Ouvrir">
+      <img src="boit.png" alt="La Boîte à merveilles">
+      <div>
+        <div class="num">Œuvre 01 · Sefrioui</div>
+        <strong>La Boîte à merveilles</strong>
+        <em>Enfance, solitude, Fès, mémoire</em>
+      </div>
+    </a>
+    <a href="#condamne" class="toc-card reveal reveal-d2" data-cursor="Ouvrir">
+      <img src="Le Dernier jour d'un condamne.png" alt="Le Dernier Jour d'un Condamné">
+      <div>
+        <div class="num">Œuvre 02 · Hugo</div>
+        <strong>Le Dernier Jour d'un Condamné</strong>
+        <em>Peine de mort, attente, pathétique</em>
+      </div>
+    </a>
+    <a href="#antigone" class="toc-card reveal reveal-d3" data-cursor="Priorité">
+      <img src="antigonephotos.jpg" alt="Antigone">
+      <div>
+        <div class="num">Œuvre 03 · Anouilh</div>
+        <strong>Antigone</strong>
+        <em>Révolte, bonheur, pouvoir, tragédie</em>
+      </div>
+    </a>
+    <a href="#langue" class="toc-card no-img reveal reveal-d4" data-icon="L" data-cursor="Ouvrir">
+      <div>
+        <div class="num">Technique</div>
+        <strong>Langue française</strong>
+        <em>Grammaire, figures, production écrite</em>
+      </div>
+    </a>
+    <a href="#islam" class="toc-card no-img rtl reveal reveal-d4" data-icon="ت" data-cursor="فتح">
+      <div>
+        <div class="num">التربية</div>
+        <strong>المداخل الخمسة</strong>
+        <em>وضعية مشكلة، شواهد، منهجية</em>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ====================================
+     ŒUVRE 01 — LA BOÎTE À MERVEILLES
+     ==================================== -->
+<section class="work" id="boite">
+  <div class="work-hero">
+    <div class="left reveal">
+      <div class="work-num">Œuvre 01 · Roman autobiographique</div>
+      <h2>La <i>Boîte</i> à<br>merveilles</h2>
+      <p class="lead">Roman de l'enfance, de la solitude et de l'imaginaire. Sidi Mohammed transforme les objets modestes de sa boîte en refuge intérieur face au monde adulte de Dar Chouafa, du Msid et des fêtes de Fès des années 1930.</p>
+    </div>
+    <div class="right reveal reveal-d2">
+      <div class="cover"><img src="boit.png" alt="Couverture La Boîte à merveilles"></div>
+      <div class="author-bubble">
+        <div class="photo"><img src="ahmadsafrioui.jpeg" alt="Ahmed Sefrioui"></div>
+        <div><small>Auteur · 1915–2004</small><b>Ahmed Sefrioui</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fiche d'identité -->
+  <div class="identity-row reveal">
+    <div><small>Auteur</small><strong>Ahmed Sefrioui</strong></div>
+    <div><small>Genre</small><strong>Roman autobiographique</strong></div>
+    <div><small>Publication</small><strong>Écrit 1952 · publié 1954</strong></div>
+    <div><small>Narrateur</small><strong>Sidi Mohammed, 6 ans</strong></div>
+    <div><small>Cadre</small><strong>Fès — médina, années 1930</strong></div>
+    <div><small>Structure</small><strong>12 chapitres</strong></div>
+  </div>
+
+  <!-- Contexte + résumé général -->
+  <div class="two-col">
+    <article class="glass reveal">
+      <h4>L'auteur et le contexte</h4>
+      <p>Ahmed Sefrioui, né à Fès dans une famille d'origine berbère, est l'un des <strong>pères fondateurs de la littérature marocaine d'expression française</strong> aux côtés de Driss Chraïbi. Il a été conservateur de musée à Fès (Batha) puis directeur du tourisme à Rabat (Oudaya, Bab Rouah).</p>
+      <p>Son premier recueil, <em>Le Chapelet d'ambre</em> (Seuil, 1949), lui avait déjà valu en 1947 le <strong>Grand Prix littéraire du Maroc</strong>, attribué pour la première fois à un Marocain.</p>
+      <p>La Boîte à merveilles, écrite en 1952 et publiée en 1954, se déroule dans la médina de Fès des années 1930, sous le Protectorat français — mais Sefrioui évite délibérément toute dimension politique au profit d'une <strong>ethnographie poétique</strong> des traditions populaires.</p>
+    </article>
+    <article class="glass reveal reveal-d2">
+      <h4>Résumé général · le schéma narratif</h4>
+      <p>Sidi Mohammed, enfant solitaire de six ans, vit entre Dar Chouafa, le Msid, le bain maure, les disputes de voisinage et les fêtes populaires. Sa Boîte à merveilles rassemble des objets hétéroclites qui n'ont de sens que pour lui : refuge intérieur, théâtre du rêve.</p>
+      <p>Le bonheur culmine avec l'<strong>Achoura</strong> (chapitre VIII), puis la <strong>ruine du père</strong> (IX) bouleverse l'équilibre familial. Maâlem Abdeslam part aux moissons ; la mère se réfugie chez les voyants. Le retour du père (XII) restaure l'ordre, mais l'enfant demeure fidèle à son monde intérieur.</p>
+      <p><strong>Schéma narratif :</strong> équilibre (I-VIII) → ruine du père / déséquilibre (IX) → péripéties (X-XI) → retour du père / équilibre (XII).</p>
+    </article>
+  </div>
+
+  <!-- Résumé chapitre par chapitre -->
+  <div class="sub-head reveal">
+    <span class="sub-num">01 · 12 Chapitres</span>
+    <h3>Résumé <i>complet</i> chapitre par chapitre</h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="accordion reveal">
+    <details open>
+      <summary><span class="num">Ch. I</span><span class="title">Dar Chouafa</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Le narrateur adulte ouvre son récit sur la <strong>solitude</strong> qui le poursuit depuis l'enfance. Image inaugurale : un petit garçon de six ans, dans une impasse de Fès, tente d'attraper un moineau pour s'en faire un compagnon.</p>
+        <p><strong>Présentation de Dar Chouafa :</strong> au rez-de-chaussée vit la Chouafa (voyante célèbre) ; au 1er étage, Driss El Aouad (fabricant de charrues), Rahma et leur fille Zineb ; au 2ème, ses parents (Lalla Zoubida et Maâlem Abdeslam) et Fatma Bziouya.</p>
+        <p>Le chapitre évoque ses initiateurs au monde invisible (<em>Abdellah l'épicier</em>, son père), le <strong>Msid</strong> (école coranique du Fqih), un long épisode au <strong>bain maure</strong> vécu comme un enfer, et une dispute spectaculaire entre Lalla Zoubida et Rahma.</p>
+        <blockquote>« Ma solitude ne date pas d'hier. »</blockquote>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. II</span><span class="title">La visite à Sidi Boughaleb</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Après une <strong>nuit de cauchemar</strong>, Sidi Mohammed va au Msid. Il rentre malade et trouve sa mère également souffrante. <strong>Lalla Aïcha</strong>, amie de la mère, vient la convaincre d'aller au sanctuaire de Sidi Ali Boughaleb.</p>
+        <p>Lors de la visite, un chat <strong>griffe Sidi Mohammed</strong>. Au retour, Rahma — dans un mouvement de réconciliation — lui offre un <strong>cabochon de verre</strong> qui devient le premier trésor de sa Boîte à Merveilles.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. III</span><span class="title">La fête chez Lalla Aïcha</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Lalla Zoubida et son fils rendent visite à Lalla Aïcha à <strong>Zenqat Hejjama</strong>. Description minutieuse du costume des femmes, des conversations féminines sur le mariage, la magie, les voisinages. Le chapitre est une ethnographie du gynécée fassi.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. IV</span><span class="title">Les ennuis de Moulay Larbi</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p><strong>Moulay Larbi</strong> rentre bouleversé : son associé <em>Abdelkader</em> l'a escroqué et les juges ont tranché contre lui. Sidi Mohammed s'évade dans sa Boîte et dans les contes d'Abdellah l'épicier. Bagarre entre <strong>Abdenbi</strong> et <strong>Lahbib</strong>.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. V</span><span class="title">La mort de Sidi Mohammed Ben Tahar</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Le coiffeur <strong>Sidi Mohammed Ben Tahar meurt subitement</strong> : la nouvelle terrifie l'enfant qui fait un cauchemar atroce. Sa mère lui offre une chaînette ; le chat de Zineb la lui vole, déclenchant sa fureur.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. VI</span><span class="title">Préparatifs de l'Achoura</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Le Fqih annonce la fête de l'<strong>Achoura</strong> : quinze jours de préparatifs. Sidi Mohammed est nommé <strong>chef des frotteurs</strong> au Msid, ce qui le remplit de fierté. <strong>Lalla Aïcha</strong>, dévouée, vend ses bijoux et son mobilier pour aider son mari Moulay Larbi à se relever.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. VII</span><span class="title">L'achat des vêtements et des jouets</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Sidi Mohammed accompagne ses parents aux souks pour acheter les vêtements de fête et un <strong>tambour</strong>, et vit avec ravissement la veillée précédant la fête. Le ravissement de l'enfant est total : le narrateur dilate le moment de l'attente.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. VIII</span><span class="title">Le jour de l'Achoura</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p><strong>Apogée du bonheur enfantin :</strong> récitation au Msid, fête, jouets, festin. Mais la félicité va se rompre : tout l'équilibre construit dans les huit premiers chapitres va s'effondrer dès le suivant.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. IX</span><span class="title">La ruine du père · pivot tragique</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p><strong>Catastrophe :</strong> Maâlem Abdeslam a perdu son capital au <strong>souk des haïks</strong>. Pour reconstituer son capital, il décide de partir aux <strong>moissons à la campagne</strong> comme moissonneur — déclassement social brutal pour un artisan tisserand de la médina.</p>
+        <p>La famille bascule dans la pauvreté ; Sidi Mohammed est terrifié par l'absence du père. Ce chapitre est le <strong>pivot narratif</strong> : il fait basculer le récit de l'équilibre au déséquilibre.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. X</span><span class="title">L'absence du père et le recours aux saints</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Lalla Zoubida, désespérée, multiplie les visites aux mausolées et consulte les voyants. Visite à <strong>Sidi El Arafi</strong>, voyant aveugle, qui inspecte la boule de verre de la Boîte à merveilles et délivre une parole-clé :</p>
+        <blockquote>« Chaque homme peut s'appeler comme le diamant, l'orphelin ou le solitaire... Si les hommes t'abandonnent, regarde en dedans de toi. »</blockquote>
+        <p>Cette parole résume l'enseignement spirituel du roman : le repli intérieur comme refuge légitime.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. XI</span><span class="title">Le repas des mendiants et le divorce de Moulay Larbi</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Lalla Aïcha annonce que <strong>Moulay Larbi s'est remarié</strong> avec la fille du coiffeur — trahison conjugale après tous ses sacrifices. Repas pour les mendiants aveugles, psalmodies, invocations : la spiritualité populaire devient consolation.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. XII</span><span class="title">Le retour du père · boucle narrative</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Zineb apporte la grande nouvelle : <strong>Maâlem Abdeslam est de retour</strong>. La maison éclate de you-you. Driss El Aouad entre, discute du divorce.</p>
+        <p>Sidi Mohammed, <strong>oublié dans la liesse</strong>, sort sa Boîte à Merveilles et retourne à son monde imaginaire — <strong>boucle parfaite avec l'incipit</strong> : le roman se ferme sur la même solitude rêveuse qui l'a ouvert.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- Personnages flip cards -->
+  <div class="sub-head reveal" style="margin-top:100px">
+    <span class="sub-num">02 · Galerie</span>
+    <h3>Fiches <i>personnages</i> · cliquer pour retourner</h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="chars">
+    <div class="flip" data-cursor="Retourner">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <div class="role">Narrateur · 6 ans</div>
+          <div class="name">Sidi<br>Mohammed</div>
+          <div class="hint">Retourner</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="name-s">Sidi Mohammed</div>
+          <p>Narrateur-personnage, distinct de l'auteur. Enfant de six ans à Fès, point de vue interne.</p>
+          <ul>
+            <li>Solitaire, rêveur, fragile</li>
+            <li>Imaginatif, fasciné par l'invisible</li>
+            <li>Trouve refuge dans sa Boîte</li>
+            <li>Évolue dans un monde féminin</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="flip" data-cursor="Retourner">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <div class="role">Mère · 22 ans · Chérifa</div>
+          <div class="name">Lalla<br>Zoubida</div>
+          <div class="hint">Retourner</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="name-s">Lalla Zoubida</div>
+          <p>Descendante du Prophète. Mime hors pair, présence dramatique dans Dar Chouafa.</p>
+          <ul>
+            <li>Bavarde, superstitieuse</li>
+            <li>Dévouée à sa famille</li>
+            <li>Recourt aux voyants quand le père part</li>
+            <li>Alterne disputes et solidarités</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="flip" data-cursor="Retourner">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <div class="role">Père · Tisserand</div>
+          <div class="name">Maâlem<br>Abdeslam</div>
+          <div class="hint">Retourner</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="name-s">Maâlem Abdeslam</div>
+          <p>Tisserand d'origine montagnarde, figure d'autorité pieuse.</p>
+          <ul>
+            <li>Autoritaire mais tendre</li>
+            <li>Pieux et travailleur</li>
+            <li>Ruiné au souk des haïks (ch. IX)</li>
+            <li>Part aux moissons par dignité</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="flip" data-cursor="Retourner">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <div class="role">Amie de la mère</div>
+          <div class="name">Lalla<br>Aïcha</div>
+          <div class="hint">Retourner</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="name-s">Lalla Aïcha</div>
+          <p>Amie fidèle de Lalla Zoubida, figure du sacrifice conjugal.</p>
+          <ul>
+            <li>Vend bijoux et mobilier pour Moulay Larbi</li>
+            <li>Trahie par le remariage du mari</li>
+            <li>Solidarité féminine inconditionnelle</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="flip" data-cursor="Retourner">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <div class="role">Mari de Lalla Aïcha</div>
+          <div class="name">Moulay<br>Larbi</div>
+          <div class="hint">Retourner</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="name-s">Moulay Larbi</div>
+          <p>Fabricant de babouches, ami du père. Trajectoire de chute.</p>
+          <ul>
+            <li>Escroqué par Abdelkader (ch. IV)</li>
+            <li>Aidé par sa femme</li>
+            <li>Se remarie avec la fille du coiffeur</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="flip" data-cursor="Retourner">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <div class="role">Voisine · 1er étage</div>
+          <div class="name">Rahma &<br>Driss El Aouad</div>
+          <div class="hint">Retourner</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="name-s">Rahma · Driss El Aouad</div>
+          <p>Voisins du 1er étage. Driss est fabricant de charrues. Rahma alterne dispute et solidarité avec Zoubida.</p>
+          <ul>
+            <li>Parents de Zineb, l'« ennemie » de Sidi Mohammed</li>
+            <li>Offre le cabochon de verre (ch. II)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="flip" data-cursor="Retourner">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <div class="role">Voyante du rez-de-chaussée</div>
+          <div class="name">La<br>Chouafa</div>
+          <div class="hint">Retourner</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="name-s">La Chouafa</div>
+          <p>Voyante célèbre de la médina. Donne son nom à la maison (Dar Chouafa). Séances Gnawa au rez-de-chaussée.</p>
+          <ul>
+            <li>Incarne le monde invisible</li>
+            <li>Référence sociale du quartier féminin</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="flip" data-cursor="Retourner">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <div class="role">Voyant aveugle</div>
+          <div class="name">Sidi<br>El Arafi</div>
+          <div class="hint">Retourner</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="name-s">Sidi El Arafi</div>
+          <p>Voyant aveugle. Inspecte la boule de verre de la Boîte et délivre la parole-clé du roman.</p>
+          <ul>
+            <li>« Si les hommes t'abandonnent, regarde en dedans de toi »</li>
+            <li>Légitime le refuge intérieur</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thèmes + citations -->
+  <div class="sub-head reveal" style="margin-top:100px">
+    <span class="sub-num">03 · Lecture</span>
+    <h3>Thèmes <i>majeurs</i> & citations</h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="themes-grid">
+    <div class="themes-list reveal">
+      <div class="theme-row">
+        <span class="n">01</span>
+        <div>
+          <h5>La solitude et l'enfance</h5>
+          <p>Le narrateur adulte regarde son enfance avec mélancolie. La solitude est l'horizon constant du livre, depuis l'incipit jusqu'à la dernière page.</p>
+          <blockquote>« Le soir, quand tous dorment... moi je ne dors pas. Je songe à ma solitude et j'en sens tout le poids. »</blockquote>
+        </div>
+      </div>
+      <div class="theme-row">
+        <span class="n">02</span>
+        <div>
+          <h5>L'imagination et le rêve</h5>
+          <p>La Boîte est le théâtre intérieur. Objets hétéroclites devenant trésors par la seule magie du regard enfantin.</p>
+          <blockquote>« Dans la Boîte à Merveilles il y avait une foule d'objets hétéroclites qui, pour moi seul, avaient un sens. »</blockquote>
+        </div>
+      </div>
+      <div class="theme-row">
+        <span class="n">03</span>
+        <div>
+          <h5>La famille et les relations conjugales</h5>
+          <p>Amour pudique entre Zoubida et Abdeslam. Trois trajectoires conjugales en miroir : les parents, Lalla Aïcha-Moulay Larbi, Rahma-Driss.</p>
+        </div>
+      </div>
+      <div class="theme-row">
+        <span class="n">04</span>
+        <div>
+          <h5>Voisinage et solidarité féminine</h5>
+          <p>Dar Chouafa est un microcosme : disputes, réconciliations, visites, fêtes. Le gynécée fassi est l'espace privilégié du roman.</p>
+        </div>
+      </div>
+      <div class="theme-row">
+        <span class="n">05</span>
+        <div>
+          <h5>La spiritualité populaire et l'invisible</h5>
+          <p>Voyantes, mausolées, jnouns, séances Gnawa : Sefrioui décrit l'islam populaire de Fès des années 1930, sans hiérarchie ni jugement.</p>
+        </div>
+      </div>
+      <div class="theme-row">
+        <span class="n">06</span>
+        <div>
+          <h5>Apprentissage et école coranique</h5>
+          <p>Le Msid et le Fqih à la baguette structurent le quotidien. L'Achoura est le pic d'exaltation de l'année scolaire et religieuse.</p>
+        </div>
+      </div>
+      <div class="theme-row">
+        <span class="n">07</span>
+        <div>
+          <h5>La pauvreté et l'épreuve</h5>
+          <p>Ruine du père, déclassement social, départ aux moissons : la dignité du travail manuel face à la catastrophe économique.</p>
+        </div>
+      </div>
+      <div class="theme-row">
+        <span class="n">08</span>
+        <div>
+          <h5>Tradition vs modernité</h5>
+          <p>En filigrane, le Protectorat : Sefrioui évite la dimension politique au profit d'une ethnographie poétique préservatrice.</p>
+        </div>
+      </div>
+    </div>
+    <div class="quote-stack reveal reveal-d2">
+      <article class="quote-card">
+        <q>Si les hommes t'abandonnent, regarde en dedans de toi.</q>
+        <cite>Sidi El Arafi · Ch. X</cite>
+      </article>
+      <article class="quote-card">
+        <q>Ma mémoire était une cire fraîche.</q>
+        <cite>Le narrateur · métaphore-clé</cite>
+      </article>
+      <article class="quote-card">
+        <q>Le soleil en robe d'or s'attardait à l'horizon.</q>
+        <cite>Personnification · Sefrioui poète</cite>
+      </article>
+      <article class="quote-card">
+        <q>Ma solitude ne date pas d'hier.</q>
+        <cite>Incipit · litote fondatrice</cite>
+      </article>
+    </div>
+  </div>
+
+  <!-- Figures de style -->
+  <div class="sub-head reveal" style="margin-top:100px">
+    <span class="sub-num">04 · Procédés</span>
+    <h3>Figures de <i>style</i> à mémoriser</h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="fig-table reveal">
+    <div class="head"><span>N°</span><span>Citation</span><span>Figure</span><span>Effet</span></div>
+    <div class="fig-row"><span class="n">01</span><span class="ex">« Ma solitude ne date pas d'hier. »</span><span class="name">Litote</span><span class="effect">Dit faiblement pour suggérer fortement : la solitude est ancienne et profonde.</span></div>
+    <div class="fig-row"><span class="n">02</span><span class="ex">« Le soir, il rentre le cœur gros et les yeux rougis. »</span><span class="name">Métaphore</span><span class="effect">Image affective forte : la tristesse devient matière.</span></div>
+    <div class="fig-row"><span class="n">03</span><span class="ex">« Plus tristes et plus gris que les jours ordinaires. »</span><span class="name">Comparaison</span><span class="effect">Échelle d'intensité — quotidien encore plus sombre.</span></div>
+    <div class="fig-row"><span class="n">04</span><span class="ex">« Le Msid, école coranique située à deux pas. »</span><span class="name">Périphrase + hyperbole</span><span class="effect">Définit en expliquant ; raccourcit la distance.</span></div>
+    <div class="fig-row"><span class="n">05</span><span class="ex">« La chouafa gémissait, se plaignait, conjurait, se desséchait. »</span><span class="name">Gradation</span><span class="effect">Crescendo dramatique de l'état de transe.</span></div>
+    <div class="fig-row"><span class="n">06</span><span class="ex">« Ma mémoire était une cire fraîche. »</span><span class="name">Métaphore</span><span class="effect">L'enfance est réceptive et fragile, capable d'enregistrer durablement.</span></div>
+    <div class="fig-row"><span class="n">07</span><span class="ex">« Le soleil en robe d'or s'attardait à l'horizon. »</span><span class="name">Personnification</span><span class="effect">Le soleil devient figure humaine, prolonge la magie du jour.</span></div>
+    <div class="fig-row"><span class="n">08</span><span class="ex">« Elle me jeta dans un coin comme un paquet. »</span><span class="name">Comparaison</span><span class="effect">Déshumanisation de l'enfant, brutalité du geste maternel.</span></div>
+    <div class="fig-row"><span class="n">09</span><span class="ex">« Les cris s'étaient transformés en torrent, en cataracte, en bruit de rafale. »</span><span class="name">Gradation + hyperbole</span><span class="effect">Submersion sonore et terreur de l'enfant.</span></div>
+    <div class="fig-row"><span class="n">10</span><span class="ex">« Ma mère m'aspergea alternativement d'eau bouillante et d'eau glacée. »</span><span class="name">Antithèse</span><span class="effect">Souffrance des extrêmes au bain maure.</span></div>
+    <div class="fig-row"><span class="n">11</span><span class="ex">« Je ne voulais pas dormir, je ne voulais pas pleurer. »</span><span class="name">Anaphore</span><span class="effect">Insistance sur le refus de l'enfant éveillé.</span></div>
+    <div class="fig-row"><span class="n">12</span><span class="ex">« Autour de moi rodaient les jnounes, les démons noirs. »</span><span class="name">Périphrase</span><span class="effect">Densifie la peur du monde invisible.</span></div>
+    <div class="fig-row"><span class="n">13</span><span class="ex">« Ses yeux lançaient des flammes de colère. »</span><span class="name">Métaphore</span><span class="effect">Intensité de la fureur maternelle.</span></div>
+    <div class="fig-row"><span class="n">14</span><span class="ex">« Ma mère fondit sur moi. »</span><span class="name">Hyperbole</span><span class="effect">Mouvement brutal et soudain, énergie maternelle décuplée.</span></div>
+  </div>
+
+  <!-- Examens passés + Probables 2026 -->
+  <div class="sub-head reveal" style="margin-top:100px">
+    <span class="sub-num">05 · Examens</span>
+    <h3>Questions <i>régionales</i> & probables 2026</h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="qa-grid">
+    <article class="qa-card reveal">
+      <span class="label">Examen régional 2024 · Rabat</span>
+      <h5>Étude de texte — La Boîte à merveilles</h5>
+      <p style="font-size:14px;color:var(--text-2);line-height:1.7">Confirmé par le titre du corrigé YouTube cité dans research.md (« Corrigé de l'examen régional Rabat-Salé-Kénitra 2024 La Boîte à merveilles »). Le texte exact du passage et les 10 questions sont à consulter directement sur les PDF AlloSchool / Jihawi.</p>
+      <div class="plan">
+        <strong>Structure prévisible des 10 questions</strong>
+        <ul>
+          <li>1. Auteur / titre / genre / siècle (1 pt)</li>
+          <li>2. Situation du passage dans le roman (1 pt)</li>
+          <li>3. Vrai / faux — 4 items sur l'œuvre (1 pt)</li>
+          <li>4. Compréhension : indices, lieu, personnages (1 pt)</li>
+          <li>5. Type de scène / registre (1 pt)</li>
+          <li>6. Figure de style + effet (1 pt)</li>
+          <li>7. Transformation grammaticale (discours indirect le plus probable) (1 pt)</li>
+          <li>8. Champ lexical / sentiment dominant (1 pt)</li>
+          <li>9. Question d'opinion brève (1 pt)</li>
+          <li>10. Question d'ouverture brève (1 pt)</li>
+        </ul>
+      </div>
+    </article>
+    <article class="qa-card crimson reveal reveal-d2">
+      <span class="label">Probable 2026 · Production écrite</span>
+      <h5>Sujet anticipé · l'imagination comme refuge</h5>
+      <p class="q">« Sidi Mohammed se réfugie dans son imaginaire pour fuir la solitude. Pensez-vous que l'imagination est un bon refuge ? »</p>
+      <div class="plan">
+        <strong>Introduction (4 lignes)</strong>
+        <p>Accroche : la Boîte à merveilles de Sefrioui transforme des objets ordinaires en théâtre intérieur. Reformulation : l'imagination est-elle un refuge légitime face à la solitude ? Annonce du plan dialectique.</p>
+        <strong>Thèse · oui, refuge bienfaisant</strong>
+        <ul>
+          <li>Argument : l'imagination console et protège l'enfant fragile</li>
+          <li>Exemple œuvre : Sidi El Arafi légitime le regard intérieur (ch. X)</li>
+          <li>Exemple réel : la littérature, l'art, la musique sauvent du chagrin</li>
+        </ul>
+        <strong>Antithèse · oui mais piège</strong>
+        <ul>
+          <li>Argument : l'imagination peut couper du réel et empêcher l'action</li>
+          <li>Exemple œuvre : Sidi Mohammed reste « oublié dans la liesse » (ch. XII)</li>
+          <li>Exemple réel : addictions numériques, fuite de la responsabilité</li>
+        </ul>
+        <strong>Synthèse</strong>
+        <p>L'imagination est un refuge salutaire à condition qu'elle prépare le retour au réel, et non qu'elle s'y substitue durablement.</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- Production écrite : 2e sujet -->
+  <div class="pe-block reveal">
+    <h4>Production écrite · <i>plan rédigé</i> · sujet d'émancipation</h4>
+    <p style="color:var(--text-2);font-size:15px;line-height:1.7">Sujet récurrent à Rabat-Salé-Kénitra, particulièrement en lien avec les figures féminines de Dar Chouafa (toutes illettrées, cantonnées au gynécée).</p>
+    <div class="pe-grid">
+      <div class="pe-subject">
+        <div class="sub-q">« Une société peut-elle se développer sans l'émancipation de la femme ? »</div>
+        <div class="plan-block">
+          <strong>Introduction</strong>
+          <p>Dans La Boîte à merveilles, les femmes de Dar Chouafa sont confinées au gynécée, illettrées et soumises aux superstitions. Le développement d'une société peut-il s'accomplir sans émanciper sa moitié féminine ?</p>
+          <strong>Thèse · non, l'émancipation est indispensable</strong>
+          <p>Une société se prive de la moitié de ses intelligences en excluant les femmes. L'éducation des filles relève le niveau collectif (santé, économie, citoyenneté). Au Maroc, la <em>moudawana</em> 2004 a marqué un tournant juridique.</p>
+          <strong>Antithèse · les traditions ont leur valeur</strong>
+          <p>Certains défendent le rôle traditionnel de la femme au foyer. Lalla Zoubida tient sa maison, mime, transmet la culture. L'émancipation mal pensée fragilise parfois la famille.</p>
+          <strong>Synthèse</strong>
+          <p>L'émancipation véritable concilie éducation, droits et reconnaissance du rôle familial — sans opposer modernité et héritage.</p>
+        </div>
+      </div>
+      <div class="pe-subject">
+        <div class="sub-q">« Le rêve aide-t-il à supporter la dureté de la vie ? »</div>
+        <div class="plan-block">
+          <strong>Introduction</strong>
+          <p>Face à la ruine et l'absence du père, Sidi Mohammed s'enferme dans sa Boîte. Le rêve aide-t-il à supporter la dureté du réel ?</p>
+          <strong>Thèse · oui, le rêve est une bouée</strong>
+          <p>Il permet d'absorber les chocs, de gagner du temps psychique, de garder espoir. Les artistes, les croyants, les rêveurs construisent par la pensée un autre monde où la vie redevient supportable.</p>
+          <strong>Antithèse · attention à la fuite</strong>
+          <p>Le rêve passif peut paralyser. Vivre dans l'illusion empêche d'agir, comme la mère qui multiplie les voyants au lieu d'agir concrètement (ch. X).</p>
+          <strong>Synthèse</strong>
+          <p>Le rêve est précieux comme respiration, dangereux comme exil — il doit accompagner l'action et non la remplacer.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Méthode -->
+  <div class="method-strip reveal" style="margin-top:60px">
+    <div><div class="step-n">01</div><h6>Situer</h6><p>Identifier le chapitre, le moment narratif (équilibre, déséquilibre, retour) et le micro-contexte.</p></div>
+    <div><div class="step-n">02</div><h6>Lire</h6><p>Trois lectures : sans crayon, puis pour les figures, enfin pour les sentiments dominants.</p></div>
+    <div><div class="step-n">03</div><h6>Relever</h6><p>Indices du texte : noms propres, lieux, lexique, rythme. Citer en italique entre guillemets.</p></div>
+    <div><div class="step-n">04</div><h6>Conclure</h6><p>Relier l'extrait à un thème majeur : solitude, imaginaire, famille, pauvreté ou tradition.</p></div>
+  </div>
+</section>
+
+<!-- ====================================
+     ŒUVRE 02 — LE DERNIER JOUR D'UN CONDAMNÉ
+     ==================================== -->
+<section class="work" id="condamne">
+  <div class="work-hero">
+    <div class="left reveal">
+      <div class="work-num">Œuvre 02 · Roman à thèse · 1829</div>
+      <h2>Le Dernier <i>Jour</i> d'un Condamné</h2>
+      <p class="lead">Un journal fictif anonyme qui concentre l'attente, la peur et l'argumentation abolitionniste de Victor Hugo. La torture mentale d'un homme à qui il reste cinq semaines puis cinq minutes — jusqu'à ce que la mort interrompe l'écriture.</p>
+    </div>
+    <div class="right reveal reveal-d2">
+      <div class="cover"><img src="Le Dernier jour d'un condamne.png" alt="Couverture Le Dernier Jour d'un Condamné"></div>
+      <div class="author-bubble">
+        <div class="photo" style="background:linear-gradient(135deg,#1f3a52,#4a7a9d);color:#f3eee5">VH</div>
+        <div><small>Auteur · 1802–1885</small><b>Victor Hugo</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="identity-row reveal">
+    <div><small>Auteur</small><strong>Victor Hugo</strong></div>
+    <div><small>Genre</small><strong>Roman à thèse · journal fictif</strong></div>
+    <div><small>Publication</small><strong>1829 · préface engagée 1832</strong></div>
+    <div><small>Structure</small><strong>49 chapitres (XLVII vide)</strong></div>
+    <div><small>Lieux</small><strong>Bicêtre · Conciergerie · Grève</strong></div>
+    <div><small>Thèse</small><strong>Abolition de la peine de mort</strong></div>
+  </div>
+
+  <div class="two-col">
+    <article class="glass reveal">
+      <h4>L'auteur et le contexte</h4>
+      <p>Victor Hugo, chef de file du <strong>Romantisme français</strong>, publie Le Dernier Jour d'un Condamné en <strong>février 1829</strong> (anonymement chez Charles Gosselin). Il a alors 26 ans.</p>
+      <p>L'épisode fondateur est précisément documenté : le <strong>9 septembre 1827</strong>, lors d'une traversée de la place de l'Hôtel-de-Ville, un bourreau graisse la guillotine en prévision de l'exécution d'<em>Honoré Ulbach</em>. Hugo, alors âgé de 25 ans, assiste à cette exécution le 10 septembre 1827 et se lance immédiatement dans l'écriture du roman qu'il achève très rapidement.</p>
+      <p>La <strong>préface de 1832</strong> (signée et beaucoup plus longue) prolonge le roman par une argumentation explicite : la peine capitale est <strong>inutile</strong> (non dissuasive), <strong>barbare</strong>, et le risque d'erreur judiciaire la condamne. Hugo y interpelle directement les législateurs.</p>
+    </article>
+    <article class="glass reveal reveal-d2">
+      <h4>Résumé général</h4>
+      <p>Un condamné <strong>anonyme</strong> (généralité du plaidoyer) attend son exécution pour un crime de sang non précisé. Famille : une <strong>mère de 64 ans</strong>, une femme malade, une <strong>fille Marie de 3 ans</strong>.</p>
+      <p>Il écrit pour <em>soulager sa peine, témoigner, et persuader les juges hésitants</em>. Le récit passe de <strong>Bicêtre</strong> (procès, ferrage des forçats) à la <strong>Conciergerie</strong> (transfert, visite de Marie, attente) puis à l'<strong>Hôtel de Ville / Place de Grève</strong> (l'exécution).</p>
+      <p>Le moment le plus pathétique est la <strong>visite de Marie</strong> (ch. XLIII) : sa fille ne le reconnaît pas. Le dernier chapitre s'interrompt avant la chute du couperet — la mort interrompt l'écriture.</p>
+    </article>
+  </div>
+
+  <!-- Résumé section par section -->
+  <div class="sub-head reveal">
+    <span class="sub-num">01 · 49 Chapitres</span>
+    <h3>Résumé <i>complet</i> section par section</h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="accordion reveal">
+    <details open>
+      <summary><span class="num">Ch. I–III</span><span class="title">La torture mentale · Bicêtre</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Le narrateur, enfermé depuis <strong>cinq semaines</strong>, est obsédé par l'idée de la mort. Au chapitre II, il revit son <strong>procès</strong> et la prononciation du verdict, dans la salle d'audience surchauffée. Ch. III : retour au monologue ; il se résigne — <em>« ne sommes-nous pas tous condamnés à mourir un jour ? »</em></p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. IV–VIII</span><span class="title">Bicêtre, la prison et l'écriture</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Description du cachot, du corridor, des inscriptions des prisonniers précédents (dont un dessin de potence). Il décide d'<strong>écrire son journal</strong> : pour soulager sa peine, témoigner, et persuader les juges hésitants. L'écriture devient acte de survie et plaidoyer.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. IX</span><span class="title">Ses trois veuves</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Pensées poignantes pour sa mère, sa femme et sa fille <strong>Marie</strong> : <em>« trois veuves et orphelines au fait de la loi »</em>. La condamnation frappe tout un cercle d'innocentes.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. X–XII</span><span class="title">La cellule, le geôlier, le ferrage</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Description précise du cachot. Visite médicale et <strong>ferrage des forçats</strong> destinés au bagne de Toulon. La machine pénale est décrite avec un réalisme glaçant.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. XIII–XIV</span><span class="title">Le départ des forçats</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Scène spectaculaire : <strong>cinq charrettes</strong>, gendarmes à cheval, vingt-cinq jours de voyage de souffrance pour rejoindre Toulon. Le narrateur s'évanouit, transporté à l'infirmerie.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. XV–XX</span><span class="title">L'infirmerie et la chanson en argot</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Il entend une jeune fille de 15 ans chanter une <strong>chanson en argot</strong>, qui le bouleverse. Brutalité sociale du bagne. Il préfère pourtant la guillotine au bagne — la mort rapide à la lente déshumanisation.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. XXI–XXII</span><span class="title">Transfert à la Conciergerie</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Visite du directeur de la prison (signe que l'heure approche). Visites du <strong>prêtre</strong> et de <strong>l'huissier</strong> : le <strong>pourvoi est rejeté</strong>, exécution le jour même.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. XXIII</span><span class="title">Le friauche et la redingote</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>À la Conciergerie, il rencontre un autre condamné, jeune homme du peuple appelé <strong>le friauche</strong> (fils d'un ancien condamné à mort), qui lui raconte son histoire et lui <strong>vole sa redingote</strong>. La fraternité de l'échafaud n'existe pas : misère contre bourgeoisie même en cellule.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. XXIV–XXVI</span><span class="title">L'attente, l'architecte, le gendarme</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Visite d'un architecte (la prison sera rénovée — <strong>ironie</strong>). Un <strong>gendarme superstitieux</strong> demande au prisonnier de revenir lui donner les numéros gagnants à la loterie après sa mort ; le condamné propose un échange de vêtements pour s'évader, refusé.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. XXVII–XXX</span><span class="title">Souvenirs et angoisses</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Souvenirs d'enfance, de jeunesse, d'amours. Il imagine la <strong>guillotine</strong> : ses contours, son mécanisme, la chute. Le temps psychique se contracte vertigineusement.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. XXXI–XXXVI</span><span class="title">Le prêtre, le rêve, la grâce impossible</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Visite répétée d'un prêtre mécanique, sans empathie. Rêve de fuite vers l'<strong>Angleterre</strong>, brisé par un gendarme. La grâce ne viendra pas.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. XLIII</span><span class="title">La rencontre avec Marie · scène-pivot</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p><strong>Scène la plus célèbre du livre.</strong> Marie, sa fille de 3 ans, est amenée à la Conciergerie. <strong>Elle ne reconnaît pas son père</strong> :</p>
+        <blockquote>« Mon papa était bien plus beau »</blockquote>
+        <p>et lui dit qu'il est « dans la terre et dans le ciel ». Pire encore : Marie épelle sa <strong>sentence de mort</strong> que sa bonne avait achetée pour un sou comme « papier pour jouer ». Le narrateur s'effondre :</p>
+        <blockquote>« La dernière fibre de mon cœur est brisée. »</blockquote>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. XLVI–XLVIII</span><span class="title">Vers l'échafaud</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Préparation, voyage en charrette vers la <strong>place de Grève</strong>, foule en spectacle, douleurs physiques croissantes. La société se rassemble pour le spectacle de sa mort.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Ch. XLIX</span><span class="title">Cinq minutes · interruption</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Il demande <strong>cinq minutes</strong> de plus. La phrase s'interrompt — <strong>la mort interrompt l'écriture</strong>. Le roman se ferme sur le blanc : artifice littéraire bouleversant qui matérialise l'exécution.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- Personnages -->
+  <div class="sub-head reveal" style="margin-top:100px">
+    <span class="sub-num">02 · Galerie</span>
+    <h3>Fiches <i>personnages</i></h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="chars">
+    <div class="flip" data-cursor="Retourner"><div class="flip-inner">
+      <div class="flip-face flip-front"><div class="role">Narrateur · anonyme</div><div class="name">Le<br>Condamné</div><div class="hint">Retourner</div></div>
+      <div class="flip-face flip-back"><div class="name-s">Le Condamné</div><p>Jeune, instruit, probable bourgeois (redingote, chemise de batiste). Anonyme pour permettre la <em>généralité</em> du plaidoyer.</p><ul><li>Crime de sang non précisé</li><li>Père d'une fillette de 3 ans</li><li>Écrit pour témoigner et survivre</li></ul></div>
+    </div></div>
+    <div class="flip" data-cursor="Retourner"><div class="flip-inner">
+      <div class="flip-face flip-front"><div class="role">Sa fille · 3 ans</div><div class="name">Marie</div><div class="hint">Retourner</div></div>
+      <div class="flip-face flip-back"><div class="name-s">Marie</div><p>Symbole de l'<em>innocence</em>. Scène pathétique du chapitre XLIII où elle ne reconnaît plus son père et épelle naïvement la sentence de mort.</p><ul><li>« Mon papa était bien plus beau »</li><li>Brise la dernière fibre du cœur paternel</li></ul></div>
+    </div></div>
+    <div class="flip" data-cursor="Retourner"><div class="flip-inner">
+      <div class="flip-face flip-front"><div class="role">Famille</div><div class="name">La mère<br>& la femme</div><div class="hint">Retourner</div></div>
+      <div class="flip-face flip-back"><div class="name-s">La mère · La femme</div><p>Mère de 64 ans, à peine évoquée. Femme malade, absente de la scène finale. Toutes deux victimes collatérales : <em>« trois veuves et orphelines »</em>.</p></div>
+    </div></div>
+    <div class="flip" data-cursor="Retourner"><div class="flip-inner">
+      <div class="flip-face flip-front"><div class="role">Institution pénale</div><div class="name">Le directeur,<br>le prêtre, l'huissier</div><div class="hint">Retourner</div></div>
+      <div class="flip-face flip-back"><div class="name-s">Rouages de l'institution</div><p>Le directeur est affable mais routinier. Le prêtre, mécanique, sans empathie. L'huissier annonce le rejet du pourvoi. Tous incarnent la <em>banalité</em> administrative de la mort.</p></div>
+    </div></div>
+    <div class="flip" data-cursor="Retourner"><div class="flip-inner">
+      <div class="flip-face flip-front"><div class="role">Conciergerie</div><div class="name">Le<br>Friauche</div><div class="hint">Retourner</div></div>
+      <div class="flip-face flip-back"><div class="name-s">Le Friauche</div><p>Autre condamné rencontré à la Conciergerie. Fils d'un ancien condamné à mort. Voleur de la redingote du narrateur — pas de fraternité entre condamnés.</p></div>
+    </div></div>
+    <div class="flip" data-cursor="Retourner"><div class="flip-inner">
+      <div class="flip-face flip-front"><div class="role">Gendarme</div><div class="name">Le gendarme<br>superstitieux</div><div class="hint">Retourner</div></div>
+      <div class="flip-face flip-back"><div class="name-s">Le gendarme superstitieux</div><p>Demande au prisonnier de revenir lui donner les <em>numéros gagnants à la loterie</em> après sa mort. Refuse l'évasion proposée. Cynisme tranquille.</p></div>
+    </div></div>
+    <div class="flip" data-cursor="Retourner"><div class="flip-inner">
+      <div class="flip-face flip-front"><div class="role">Architecte</div><div class="name">L'Architecte</div><div class="hint">Retourner</div></div>
+      <div class="flip-face flip-back"><div class="name-s">L'Architecte</div><p>Vient mesurer la cellule en vue d'une rénovation. <em>Ironie</em> : on s'occupe du confort futur des prisonniers pendant qu'on en tue un.</p></div>
+    </div></div>
+    <div class="flip" data-cursor="Retourner"><div class="flip-inner">
+      <div class="flip-face flip-front"><div class="role">Public</div><div class="name">La<br>Foule</div><div class="hint">Retourner</div></div>
+      <div class="flip-face flip-back"><div class="name-s">La Foule</div><p>Spectatrice avide, déshumanisée. La place de Grève est un théâtre où la société se réunit pour le spectacle. Hugo : le spectacle <em>brutalise le peuple au lieu de l'éduquer</em>.</p></div>
+    </div></div>
+  </div>
+
+  <!-- Thèmes -->
+  <div class="sub-head reveal" style="margin-top:100px">
+    <span class="sub-num">03 · Lecture</span>
+    <h3>Thèmes <i>majeurs</i> & citations</h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="themes-grid">
+    <div class="themes-list reveal">
+      <div class="theme-row"><span class="n">01</span><div><h5>Le plaidoyer contre la peine de mort</h5><p>Préface 1832 : peine inutile, barbare, irréversible. Hugo interpelle directement les législateurs.</p></div></div>
+      <div class="theme-row"><span class="n">02</span><div><h5>La torture mentale et l'attente</h5><p>Pire que la douleur physique. L'imagination travaille en boucle, la mort est anticipée mille fois avant d'arriver.</p></div></div>
+      <div class="theme-row"><span class="n">03</span><div><h5>Le temps qui se contracte</h5><p>Accélération vertigineuse de l'horloge subjective à mesure que l'échéance approche. Du chapitre I au XLIX, le temps explose.</p></div></div>
+      <div class="theme-row"><span class="n">04</span><div><h5>L'amour paternel et la famille</h5><p>Scène avec Marie. « Trois veuves et orphelines ». L'individu pendu, c'est toute une famille à terre.</p></div></div>
+      <div class="theme-row"><span class="n">05</span><div><h5>La justice et l'erreur judiciaire</h5><p>Argument-massue : l'irréversibilité de la peine de mort interdit toute correction d'erreur.</p></div></div>
+      <div class="theme-row"><span class="n">06</span><div><h5>La déshumanisation par la société et la foule</h5><p>La foule de la place de Grève devient un personnage collectif terrible.</p></div></div>
+      <div class="theme-row"><span class="n">07</span><div><h5>L'écriture comme survie</h5><p>Hugo en a fait une thèse : le journal est l'acte qui maintient la dignité jusqu'à l'instant final.</p></div></div>
+    </div>
+    <div class="quote-stack reveal reveal-d2">
+      <article class="quote-card"><q>Condamné à mort ! Condamné à mort !</q><cite>Anaphore obsessionnelle · ch. I</cite></article>
+      <article class="quote-card"><q>Une idée infernale s'enfonçait dans mon cerveau comme un coin de fer.</q><cite>Hyperbole + comparaison</cite></article>
+      <article class="quote-card"><q>Sombre, désert, désespéré.</q><cite>Gradation · ch. XLIII</cite></article>
+      <article class="quote-card"><q>La dernière fibre de mon cœur est brisée.</q><cite>Après la visite de Marie</cite></article>
+    </div>
+  </div>
+
+  <!-- Six arguments -->
+  <div class="pe-block reveal" style="margin-top:80px">
+    <h4>Six <i>arguments</i> contre la peine de mort · à mémoriser</h4>
+    <div class="pe-grid" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="pe-subject"><div class="sub-q">01 · Dieu seul</div><div class="plan-block"><p>Dieu seul donne la vie, lui seul peut la reprendre. La société n'a pas qualité divine pour disposer de la vie d'un être humain.</p></div></div>
+      <div class="pe-subject"><div class="sub-q">02 · L'innocent</div><div class="plan-block"><p>Risque d'exécution d'un innocent. <strong>Irréversibilité</strong> : impossible de réparer une erreur judiciaire après l'exécution.</p></div></div>
+      <div class="pe-subject"><div class="sub-q">03 · Non dissuasif</div><div class="plan-block"><p>La peine de mort n'a <strong>aucun caractère dissuasif</strong> démontré. Les pays qui l'ont abolie n'ont pas vu leur criminalité augmenter.</p></div></div>
+      <div class="pe-subject"><div class="sub-q">04 · Au niveau du criminel</div><div class="plan-block"><p>La société qui tue de sang-froid se met <strong>au niveau du criminel</strong> qu'elle prétend punir.</p></div></div>
+      <div class="pe-subject"><div class="sub-q">05 · Torture mentale</div><div class="plan-block"><p>La souffrance psychologique du condamné dans l'attente est elle-même une <strong>torture inhumaine</strong> ajoutée à la mort.</p></div></div>
+      <div class="pe-subject"><div class="sub-q">06 · Brutalisation</div><div class="plan-block"><p>Le spectacle public de l'exécution <strong>brutalise le peuple</strong> au lieu de l'éduquer. Effet inverse de la pédagogie sociale prétendue.</p></div></div>
+    </div>
+  </div>
+
+  <!-- Examen passé + Probables -->
+  <div class="sub-head reveal" style="margin-top:100px">
+    <span class="sub-num">05 · Examens</span>
+    <h3>Questions <i>régionales</i> & probables 2026</h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="qa-grid">
+    <article class="qa-card reveal">
+      <span class="label">Examen 2016 · Rabat-Salé-Kénitra</span>
+      <h5>Texte support · la rencontre avec Marie (ch. 43)</h5>
+      <p class="q">« Dans la phrase "Et je suis retombé sur ma chaise, sombre, désert, désespéré", dites quelle figure de style est employée et quel effet elle produit. »</p>
+      <div class="plan">
+        <strong>Corrigé</strong>
+        <p><strong>Gradation ascendante</strong> sur trois adjectifs de plus en plus forts (sombre → désert → désespéré), soulignant l'<em>intensité progressive</em> de l'abattement et du désespoir après la non-reconnaissance par Marie.</p>
+        <strong>Question 7 · transformation au discours indirect</strong>
+        <p><em>« Je sais bien lire, a-t-elle répondu. Ma mère me fait lire mes lettres. »</em></p>
+        <p>→ Elle a répondu <strong>qu'elle savait bien lire</strong> et <strong>que sa mère lui faisait lire</strong> ses lettres.</p>
+        <strong>Sujet de production écrite 2016</strong>
+        <p><em>« Dans Le Dernier Jour d'un Condamné, en raison de l'exécution inévitable de son père, Marie va devenir orpheline. Dites ce que représente d'ordinaire le père dans la vie des enfants et quels sont les risques qu'ils encourent en cas de sa disparition. »</em></p>
+      </div>
+    </article>
+    <article class="qa-card ocean reveal reveal-d2">
+      <span class="label">Probable 2026 · Production écrite</span>
+      <h5>« Êtes-vous pour ou contre la peine de mort ? »</h5>
+      <p class="q">Sujet récurrent — préparer un plan rédigé mobilisant les six arguments de Hugo.</p>
+      <div class="plan">
+        <strong>Introduction</strong>
+        <p>Accroche : depuis le 9 septembre 1827, Victor Hugo n'a cessé de plaider contre la peine de mort. Reformulation : la peine capitale est-elle légitime au XXIe siècle ? Annonce du plan dialectique.</p>
+        <strong>Thèse · contre (Hugo)</strong>
+        <ul>
+          <li>Irréversibilité et risque d'erreur judiciaire</li>
+          <li>Pas de caractère dissuasif démontré</li>
+          <li>La société tue au lieu d'éduquer — brutalisation</li>
+          <li>Exemple œuvre : la scène avec Marie (ch. XLIII) montre l'inhumanité</li>
+          <li>Exemple réel : France a aboli en 1981 sans hausse de la criminalité</li>
+        </ul>
+        <strong>Antithèse · arguments pour (à réfuter)</strong>
+        <ul>
+          <li>Argument : justice rétributive pour crimes monstrueux</li>
+          <li>Argument : protection définitive de la société</li>
+          <li>Réfutation : la prison à vie remplit ces fonctions sans irréversibilité</li>
+        </ul>
+        <strong>Synthèse</strong>
+        <p>Une justice digne ne peut imiter le crime qu'elle punit. La prison à perpétuité, accompagnée de soins et d'éducation, est plus juste — et plus efficace pour la société.</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- Production écrite second sujet -->
+  <div class="pe-block reveal" style="margin-top:60px">
+    <h4>Production écrite · <i>l'écriture sensibilise-t-elle</i> ?</h4>
+    <div class="pe-grid">
+      <div class="pe-subject">
+        <div class="sub-q">« L'écriture peut-elle sensibiliser les gens à une cause comme l'a fait Hugo ? »</div>
+        <div class="plan-block">
+          <strong>Introduction</strong>
+          <p>En publiant Le Dernier Jour d'un Condamné en 1829, Hugo a ouvert un combat qui durera plus d'un siècle. L'écriture a-t-elle vraiment le pouvoir de transformer une conscience collective ?</p>
+          <strong>Thèse · oui, l'écriture engage</strong>
+          <p>Hugo a fait évoluer le débat sur la peine de mort. Beaumarchais a contribué à la critique des privilèges. Solzhenitsyne a révélé le goulag. La littérature engagée mobilise les opinions et les législateurs.</p>
+          <strong>Antithèse · limites de l'écrit</strong>
+          <p>Un roman ne suffit pas : il faut des lois, des votes, des mouvements. Et les opinions changent lentement — Hugo a écrit en 1829, la France a aboli en 1981.</p>
+          <strong>Synthèse</strong>
+          <p>L'écriture sème les graines ; l'action politique les fait pousser. Les deux sont indissociables pour transformer durablement une société.</p>
+        </div>
+      </div>
+      <div class="pe-subject">
+        <div class="sub-q">« Le rôle du père dans la vie d'un enfant et les risques de sa disparition »</div>
+        <div class="plan-block">
+          <strong>Introduction</strong>
+          <p>Marie est l'orpheline annoncée du Dernier Jour. Quel rôle joue le père dans la vie d'un enfant et que risque-t-il en cas de disparition ?</p>
+          <strong>Thèse · le père structure</strong>
+          <p>Le père apporte sécurité matérielle, autorité, modèle de masculinité, repère identitaire. Son absence prolongée peut fragiliser la scolarité, la confiance et le développement affectif.</p>
+          <strong>Antithèse · une mère peut suffire</strong>
+          <p>De nombreuses familles monoparentales réussissent : la mère, les oncles, les enseignants peuvent compenser. L'amour et l'éducation comptent plus que la composition du foyer.</p>
+          <strong>Synthèse</strong>
+          <p>Le père est précieux mais non irremplaçable. Une communauté éducative aimante peut compenser son absence, à condition d'être consciente du manque à combler.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Figures de style -->
+  <div class="sub-head reveal" style="margin-top:100px">
+    <span class="sub-num">04 · Procédés</span>
+    <h3>Figures de <i>style</i> dominantes</h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="fig-table reveal">
+    <div class="head"><span>N°</span><span>Citation</span><span>Figure</span><span>Effet</span></div>
+    <div class="fig-row"><span class="n">01</span><span class="ex">« Une idée infernale s'enfonçait dans mon cerveau comme un coin de fer. »</span><span class="name">Hyperbole + comparaison</span><span class="effect">Violence intérieure, douleur physique de la pensée obsédante.</span></div>
+    <div class="fig-row"><span class="n">02</span><span class="ex">« Condamné à mort ! Condamné à mort ! »</span><span class="name">Anaphore</span><span class="effect">Obsession, répétition rituelle, ouverture en martèlement.</span></div>
+    <div class="fig-row"><span class="n">03</span><span class="ex">« Sombre, désert, désespéré. »</span><span class="name">Gradation ascendante</span><span class="effect">Progression de l'abattement après la visite de Marie.</span></div>
+    <div class="fig-row"><span class="n">04</span><span class="ex">La liberté du dehors / l'enfermement du cachot</span><span class="name">Antithèse structurelle</span><span class="effect">Souligne l'arbitraire de la condamnation.</span></div>
+    <div class="fig-row"><span class="n">05</span><span class="ex">« Le chien du juge » (préface 1832)</span><span class="name">Métaphore péjorative</span><span class="effect">Le bourreau réduit à un animal soumis à l'institution.</span></div>
+    <div class="fig-row"><span class="n">06</span><span class="ex">« Mon papa était bien plus beau. »</span><span class="name">Modalisation pathétique</span><span class="effect">Comparaison naïve qui détruit le narrateur — la non-reconnaissance par sa fille.</span></div>
+    <div class="fig-row"><span class="n">07</span><span class="ex">Champs lexicaux dominants</span><span class="name">Modalisation</span><span class="effect">Mort, captivité, souffrance, cruauté, peur — outils pour identifier le registre tragique/pathétique.</span></div>
+  </div>
+
+  <!-- Méthode -->
+  <div class="method-strip reveal" style="margin-top:60px">
+    <div><div class="step-n">01</div><h6>Localiser</h6><p>Quel lieu (Bicêtre / Conciergerie / Grève) ? Quel temps psychique restant ? Quelle distance à la mort ?</p></div>
+    <div><div class="step-n">02</div><h6>Registre</h6><p>Pathétique (Marie), tragique (XLIX), polémique (préface 1832), réaliste (ferrage des forçats).</p></div>
+    <div><div class="step-n">03</div><h6>Figure</h6><p>Identifier, nommer, expliquer l'effet (peur, compassion, indignation).</p></div>
+    <div><div class="step-n">04</div><h6>Plaidoyer</h6><p>Relier le passage à la thèse abolitionniste : Hugo ne raconte pas, il <em>argumente par le récit</em>.</p></div>
+  </div>
+</section>
+
+<!-- ====================================
+     ŒUVRE 03 — ANTIGONE (priorité)
+     ==================================== -->
+<section class="work" id="antigone">
+  <div class="work-hero">
+    <div class="left reveal">
+      <span class="priority-banner">Priorité stratégique 2026</span>
+      <div class="work-num">Œuvre 03 · Tragédie moderne · 1944</div>
+      <h2><i>Antigone</i></h2>
+      <p class="lead">La tragédie moderne d'Anouilh oppose le refus absolu d'une jeune fille au devoir politique de son oncle, dans une atmosphère chargée par l'Occupation. Œuvre la moins testée depuis 2014 — probabilité maximale pour la session 2026.</p>
+    </div>
+    <div class="right reveal reveal-d2">
+      <div class="cover"><img src="antigonephotos.jpg" alt="Antigone — Jean Anouilh"></div>
+      <div class="author-bubble">
+        <div class="photo" style="background:linear-gradient(135deg,#7a1f30,#c8425a);color:#f3eee5">JA</div>
+        <div><small>Auteur · 1910–1987</small><b>Jean Anouilh</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="identity-row reveal">
+    <div><small>Auteur</small><strong>Jean Anouilh</strong></div>
+    <div><small>Genre</small><strong>Tragédie moderne · 1 acte</strong></div>
+    <div><small>Écriture</small><strong>1941–1942</strong></div>
+    <div><small>Création</small><strong>4 fév. 1944 · Théâtre de l'Atelier</strong></div>
+    <div><small>Source</small><strong>Sophocle, 441 av. J.-C.</strong></div>
+    <div><small>Lieu</small><strong>Palais royal de Thèbes</strong></div>
+  </div>
+
+  <div class="two-col">
+    <article class="glass reveal">
+      <h4>L'auteur et le contexte</h4>
+      <p>Jean Anouilh écrit Antigone entre <strong>1941 et 1942</strong> et la fait représenter au <strong>Théâtre de l'Atelier le 4 février 1944</strong>, en pleine <strong>Occupation allemande</strong>, dans une mise en scène d'André Barsacq.</p>
+      <p>Le contexte historique direct est crucial : Anouilh s'est inspiré, parmi d'autres événements, de l'<strong>attentat manqué du 27 août 1941</strong>. Paul Collette tire sur un groupe de dirigeants collaborationnistes au cours d'un meeting de la Légion des volontaires français (L.V.F.) à Versailles, blessant Pierre Laval et Marcel Déat. Cet acte d'engagement perçu comme voué à l'échec a influencé directement la conception du personnage-titre.</p>
+      <p>La pièce, réécriture de l'<em>Antigone</em> de Sophocle (441 av. J.-C.), a suscité immédiatement la <strong>polémique</strong> : pour les uns, Créon incarne le Maréchal Pétain et la collaboration ; pour les autres, Antigone est la figure de la Résistance. Anouilh lui-même évoque <em>« la résonance de la tragédie que nous étions alors en train de vivre »</em>.</p>
+      <p>La pièce appartient au cycle des <strong>« Nouvelles Pièces noires »</strong>, qui comprend également <em>Jézabel</em> (1932), <em>Roméo et Jeannette</em> (1946) et <em>Médée</em> (1953).</p>
+    </article>
+    <article class="glass reveal reveal-d2">
+      <h4>Résumé général</h4>
+      <p>Après la <strong>guerre fratricide</strong> entre Étéocle et Polynice, Créon, roi de Thèbes, organise des funérailles glorieuses à Étéocle et <strong>interdit, sous peine de mort, l'inhumation de Polynice</strong>. Antigone transgresse l'ordre à l'aube, à l'aide d'une <em>pelle d'enfant</em>.</p>
+      <p>Arrêtée par les gardes, elle affronte Créon — pivot dramatique. Il tente de <strong>la sauver</strong> en lui proposant le bonheur d'une vie « simple » avec Hémon. Elle refuse le compromis : <em>« Vous me dégoûtez tous, avec votre bonheur ! »</em></p>
+      <p>Sa mort entraîne celles d'<strong>Hémon</strong> (qui se suicide près d'elle) et d'<strong>Eurydice</strong> (qui se tranche la gorge en silence). Créon reste seul, anéanti, à continuer son devoir de roi. Les gardes reprennent leur partie de cartes.</p>
+      <p><strong>Modernisation :</strong> Créon en frac, gardes en cirés noirs (uniformes de miliciens / Gestapo), Antigone et Ismène en robes épurées. <strong>Anachronismes</strong> volontaires : cigarettes, jeux de cartes, café au lait.</p>
+    </article>
+  </div>
+
+  <!-- Résumé scène par scène -->
+  <div class="sub-head reveal">
+    <span class="sub-num">01 · 21 scènes</span>
+    <h3>Résumé <i>scène</i> par scène</h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="accordion reveal">
+    <details open>
+      <summary><span class="num">Sc. 1–9</span><span class="title">Le Prologue</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Un personnage s'avance et présente les acteurs un à un : <em>Antigone « la maigre jeune fille noiraude », Ismène « la blonde, la belle, l'heureuse »</em>, Hémon, Créon « l'homme robuste aux cheveux blancs », Eurydice, la nourrice, le messager, les gardes.</p>
+        <p>Il résume la <strong>malédiction des Labdacides</strong> : Œdipe, ses deux fils <strong>Étéocle et Polynice</strong> entretués pour le trône, Créon décrétant des funérailles glorieuses à Étéocle et <strong>interdisant, sous peine de mort, l'inhumation de Polynice</strong>.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Sc. 1</span><span class="title">Antigone–Nourrice · l'aube</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Antigone rentre à l'aube, <strong>pieds nus, vêtements terreux</strong>. La nourrice la gronde — elle croit à une escapade amoureuse. Antigone garde son secret.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Sc. 2</span><span class="title">Antigone–Ismène–Nourrice · le petit-déjeuner</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Petit-déjeuner ordinaire — café au lait, anachronisme volontaire. Ambiance familiale faussement rassurante avant la scène 3.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Sc. 3</span><span class="title">Antigone–Ismène · la dissuasion</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Ismène <strong>tente de dissuader</strong> Antigone d'enterrer Polynice. Elle invoque la raison, la peur, la jeunesse, le bonheur possible. Antigone refuse de <em>« comprendre »</em> et de <em>« se faire raisonner »</em>.</p>
+        <blockquote>« Moi, je ne veux pas comprendre. »</blockquote>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Sc. 4</span><span class="title">Antigone–Nourrice · le secret</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Antigone, calmée, se confie sans révéler son projet. Elle parle de Douce (sa chienne), demande à la nourrice de bien la traiter. Tendresse pré-tragique.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Sc. 5</span><span class="title">Antigone–Hémon · l'adieu déguisé</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Antigone retrouve son fiancé. Elle lui demande s'il l'aime vraiment ; elle lui annonce qu'elle <strong>ne pourra jamais l'épouser</strong> — sans expliquer pourquoi. <strong>Adieu déguisé</strong>, étonnamment paisible avant l'orage.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Sc. 6</span><span class="title">Antigone–Ismène · trop tard</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Trop tard : Antigone a déjà recouvert le corps à l'aube avec une <strong>pelle d'enfant</strong>. Le crime est commis. Le destin est en marche.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Sc. 7</span><span class="title">Le garde Jonas–Créon</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Le garde annonce à Créon que le corps a été couvert. Créon comprend qu'il devra agir contre quelqu'un de son sang.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Sc. 8</span><span class="title">Chœur · la tragédie selon Anouilh</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Tirade célèbre sur la <strong>différence entre la tragédie et le drame</strong>. La tragédie est mécanique, propre, sans espoir : tout est déjà joué.</p>
+        <blockquote>« C'est propre, la tragédie. C'est reposant, c'est sûr... »</blockquote>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Sc. 9</span><span class="title">Antigone capturée · les gardes</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Les gardes amènent Antigone, <strong>menottes aux mains</strong>. Ils discutent banalement de leur prime, de leurs casse-croûtes. <em>Banalisation du mal</em> — leur insignifiance fait ressortir la grandeur de l'héroïne.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Sc. 10–11</span><span class="title">Antigone–Créon · le grand affrontement</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p><strong>Pivot de la pièce.</strong> Créon tente de <em>sauver</em> Antigone : étouffer l'affaire, renvoyer les gardes. Il lui révèle que <strong>Polynice et Étéocle étaient tous deux des voyous</strong>, qu'il a choisi <em>au hasard</em> lequel honorer. Il lui peint la vie « simple », le bonheur, Hémon.</p>
+        <p>Antigone refuse en bloc :</p>
+        <blockquote>« Vous me dégoûtez tous, avec votre bonheur ! »</blockquote>
+        <p>Elle veut tout, tout de suite, entier ou rien. Créon parle de la <em>« vie médiocre »</em> qu'on doit aimer comme un livre, un enfant, un outil. Antigone choisit la mort.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Sc. 12</span><span class="title">Ismène intervient</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Ismène, brisée, déclare vouloir mourir avec sa sœur. Antigone la <strong>repousse</strong> : il est trop tard, elle n'a pas eu le courage au bon moment.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Sc. 13</span><span class="title">Hémon–Créon · la supplication</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Hémon supplie son père, en vain. Créon reste sourd. Hémon <strong>sort « comme un fou »</strong> — premier signe de la catastrophe à venir.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Sc. 14</span><span class="title">Chœur–Créon · le reproche</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Le Chœur reproche à Créon d'avoir blessé Hémon à mort. La pièce bascule explicitement dans la mécanique tragique.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Sc. 15–17</span><span class="title">Antigone–Garde · la lettre</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Seule avec un garde grossier, indifférent à son sort (il pense à sa prime), Antigone demande <strong>comment on meurt</strong>, et lui dicte une <strong>lettre d'adieu</strong> à Hémon où elle avoue ses doutes :</p>
+        <blockquote>« Je ne sais plus pourquoi je meurs. »</blockquote>
+        <p>Aveu vertigineux : la révolte absolue se fissure à la dernière heure.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Sc. 18</span><span class="title">Chœur–Messager · les trois morts</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Le messager annonce les trois morts :</p>
+        <ul style="margin-top:8px;margin-left:0">
+          <li><strong>Antigone</strong> s'est <strong>pendue avec sa ceinture</strong> dans le tombeau scellé.</li>
+          <li><strong>Hémon</strong>, qui s'était enfermé près d'elle, <strong>crache au visage de son père</strong> et <strong>s'ouvre le ventre avec son épée</strong>.</li>
+          <li><strong>Eurydice</strong>, mère d'Hémon, en apprenant la mort de son fils, <strong>se tranche la gorge en silence</strong>.</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Sc. 19–20</span><span class="title">Créon–Page · le devoir continue</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <p>Créon, anéanti mais immobile, continue son devoir de roi : il a <em>« conseil à cinq heures »</em>. La machine du pouvoir broie tout, même son propre serviteur.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">Sc. 21</span><span class="title">Chœur final · les gardes reprennent les cartes</span><span class="plus">+</span></summary>
+      <div class="panel">
+        <blockquote>« Et voilà. Sans la petite Antigone, c'est vrai, ils auraient tous été bien tranquilles. Mais maintenant, c'est fini. Ils sont tout de même tranquilles. Tous ceux qui avaient à mourir sont morts. »</blockquote>
+        <p>Les gardes reprennent leur partie de cartes. La vie continue, indifférente. La banalité reprend ses droits — fin glaçante.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- Personnages -->
+  <div class="sub-head reveal" style="margin-top:100px">
+    <span class="sub-num">02 · Galerie</span>
+    <h3>Fiches <i>personnages</i></h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="chars">
+    <div class="flip" data-cursor="Retourner"><div class="flip-inner">
+      <div class="flip-face flip-front"><div class="role">Héroïne tragique</div><div class="name">Antigone</div><div class="hint">Retourner</div></div>
+      <div class="flip-face flip-back"><div class="name-s">Antigone</div><p>« Maigre jeune fille noiraude », intransigeante, refus absolu, fidèle aux lois divines. Fiancée d'Hémon.</p><ul><li>« Je suis là pour vous dire non et pour mourir »</li><li>Choisit la mort plutôt que le compromis</li><li>Doute à la dernière heure (sc. 15-17)</li></ul></div>
+    </div></div>
+    <div class="flip" data-cursor="Retourner"><div class="flip-inner">
+      <div class="flip-face flip-front"><div class="role">Roi de Thèbes · oncle</div><div class="name">Créon</div><div class="hint">Retourner</div></div>
+      <div class="flip-face flip-back"><div class="name-s">Créon</div><p>Roi pragmatique, oppose la raison d'État à l'absolu d'Antigone. « Quelqu'un doit dire oui. »</p><ul><li>Tente sincèrement de la sauver</li><li>Révèle le hasard du choix Étéocle/Polynice</li><li>Survit dans la solitude du pouvoir</li></ul></div>
+    </div></div>
+    <div class="flip" data-cursor="Retourner"><div class="flip-inner">
+      <div class="flip-face flip-front"><div class="role">Sœur aînée</div><div class="name">Ismène</div><div class="hint">Retourner</div></div>
+      <div class="flip-face flip-back"><div class="name-s">Ismène</div><p>« La blonde, la belle, l'heureuse ». Sensuelle, peureuse — <em>antithèse</em> d'Antigone. Veut mourir avec sa sœur trop tard.</p><ul><li>Symbole de la vie « ordinaire »</li><li>Repoussée par Antigone (sc. 12)</li></ul></div>
+    </div></div>
+    <div class="flip" data-cursor="Retourner"><div class="flip-inner">
+      <div class="flip-face flip-front"><div class="role">Fils de Créon · fiancé</div><div class="name">Hémon</div><div class="hint">Retourner</div></div>
+      <div class="flip-face flip-back"><div class="name-s">Hémon</div><p>Amoureux d'Antigone. Supplie son père en vain. Crache au visage de Créon avant de s'ouvrir le ventre.</p><ul><li>Sortie « comme un fou » (sc. 13)</li><li>Suicide dans le tombeau scellé</li></ul></div>
+    </div></div>
+    <div class="flip" data-cursor="Retourner"><div class="flip-inner">
+      <div class="flip-face flip-front"><div class="role">Reine · femme de Créon</div><div class="name">Eurydice</div><div class="hint">Retourner</div></div>
+      <div class="flip-face flip-back"><div class="name-s">Eurydice</div><p>Tricote sans cesse — figure muette du foyer. À l'annonce de la mort d'Hémon, se tranche la gorge en silence.</p></div>
+    </div></div>
+    <div class="flip" data-cursor="Retourner"><div class="flip-inner">
+      <div class="flip-face flip-front"><div class="role">Figure maternelle</div><div class="name">La Nourrice</div><div class="hint">Retourner</div></div>
+      <div class="flip-face flip-back"><div class="name-s">La Nourrice</div><p>Simple, tendre, comique. Voix de la quotidienneté qui résiste à la tragédie. Ne comprend pas le destin qui se noue.</p></div>
+    </div></div>
+    <div class="flip" data-cursor="Retourner"><div class="flip-inner">
+      <div class="flip-face flip-front"><div class="role">Voix de la tragédie</div><div class="name">Le Chœur</div><div class="hint">Retourner</div></div>
+      <div class="flip-face flip-back"><div class="name-s">Le Chœur</div><p>Philosophe sur le théâtre, distingue tragédie et drame. Présente Créon comme le « ressort » de la mécanique tragique.</p></div>
+    </div></div>
+    <div class="flip" data-cursor="Retourner"><div class="flip-inner">
+      <div class="flip-face flip-front"><div class="role">Personnages comiques</div><div class="name">Les Gardes</div><div class="hint">Retourner</div></div>
+      <div class="flip-face flip-back"><div class="name-s">Les trois gardes</div><p>Grossiers, soucieux de leur prime. Banalisation du mal — les exécutants qui ne se posent jamais de questions.</p><ul><li>Reprennent les cartes après les morts</li></ul></div>
+    </div></div>
+  </div>
+
+  <!-- Thèmes -->
+  <div class="sub-head reveal" style="margin-top:100px">
+    <span class="sub-num">03 · Lecture</span>
+    <h3>Thèmes <i>majeurs</i> & citations-clés</h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="themes-grid">
+    <div class="themes-list reveal">
+      <div class="theme-row"><span class="n">01</span><div><h5>Le refus / la révolte</h5><p>« Je ne veux pas comprendre. » Antigone est le NON absolu, sans calcul, sans condition.</p></div></div>
+      <div class="theme-row"><span class="n">02</span><div><h5>Loi humaine vs loi divine / de la conscience</h5><p>Conflit tragique fondateur : Créon a la légitimité politique, Antigone la légitimité morale et sacrée.</p></div></div>
+      <div class="theme-row"><span class="n">03</span><div><h5>Le bonheur</h5><p>Bonheur médiocre de Créon (la vie comme livre/outil/banc) vs bonheur absolu d'Antigone qui veut tout ou rien.</p><blockquote>« Vous me dégoûtez tous, avec votre bonheur ! »</blockquote></div></div>
+      <div class="theme-row"><span class="n">04</span><div><h5>La famille et le pouvoir</h5><p>Créon doit tuer sa nièce, future belle-fille. Le pouvoir détruit la famille.</p></div></div>
+      <div class="theme-row"><span class="n">05</span><div><h5>La condition humaine et l'absurde</h5><p>La « machine » tragique est en marche dès le début. Personne ne peut l'arrêter.</p></div></div>
+      <div class="theme-row"><span class="n">06</span><div><h5>L'engagement et la résistance</h5><p>Sous-texte 1944 : Antigone-Résistance vs Créon-Pétain. Polémique immédiate à la création.</p></div></div>
+      <div class="theme-row"><span class="n">07</span><div><h5>Le destin et la mort</h5><p>Hémon, Eurydice, Antigone — trois suicides. Créon survit, vidé.</p></div></div>
+      <div class="theme-row"><span class="n">08</span><div><h5>L'enfance et la pureté impossible</h5><p>La pelle d'enfant utilisée pour recouvrir Polynice : Antigone joue à enterrer, parce que devenir adulte serait accepter le compromis.</p></div></div>
+    </div>
+    <div class="quote-stack reveal reveal-d2">
+      <article class="quote-card"><q>Je suis là pour vous dire non et pour mourir.</q><cite>Antigone à Créon · sc. 10</cite></article>
+      <article class="quote-card"><q>Vous me dégoûtez tous, avec votre bonheur !</q><cite>Antigone · sc. 11</cite></article>
+      <article class="quote-card"><q>La vie c'est un livre qu'on aime, un enfant qui joue à vos pieds, un outil qu'on tient bien dans sa main, un banc pour se reposer le soir devant sa maison.</q><cite>Créon · sc. 11 · le bonheur prosaïque</cite></article>
+      <article class="quote-card"><q>Moi, je peux encore dire non à tout ce que je n'aime pas.</q><cite>Antigone · liberté absolue</cite></article>
+      <article class="quote-card"><q>C'est propre, la tragédie. C'est reposant, c'est sûr.</q><cite>Le Chœur · sc. 8</cite></article>
+      <article class="quote-card"><q>Sans la petite Antigone, ils auraient tous été bien tranquilles.</q><cite>Chœur final · sc. 21</cite></article>
+    </div>
+  </div>
+
+  <!-- Figures -->
+  <div class="sub-head reveal" style="margin-top:100px">
+    <span class="sub-num">04 · Procédés</span>
+    <h3>Figures de <i>style</i> dominantes</h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="fig-table reveal">
+    <div class="head"><span>N°</span><span>Citation / Procédé</span><span>Figure</span><span>Effet</span></div>
+    <div class="fig-row"><span class="n">01</span><span class="ex">Antigone (maigre/noire) ↔ Ismène (blonde/belle)</span><span class="name">Antithèse</span><span class="effect">Opposition systématique : pureté/compromis, noir/blanc, mort/vie.</span></div>
+    <div class="fig-row"><span class="n">02</span><span class="ex">« Crois-tu que je pourrai vivre, moi, sans elle ? Crois-tu que je l'accepterai... »</span><span class="name">Anaphore</span><span class="effect">Insistance pathétique de Hémon, refus d'imaginer la vie sans Antigone.</span></div>
+    <div class="fig-row"><span class="n">03</span><span class="ex">« La machine est en marche »</span><span class="name">Métaphore mécanique</span><span class="effect">La tragédie comme dispositif autonome ; les personnages comme rouages.</span></div>
+    <div class="fig-row"><span class="n">04</span><span class="ex">Cartes, cigarettes, café au lait, frac</span><span class="name">Anachronismes</span><span class="effect">Distanciation brechtienne, modernisation du mythe — la tragédie est ici et maintenant.</span></div>
+    <div class="fig-row"><span class="n">05</span><span class="ex">Registre familier (gardes) + tragique (Antigone)</span><span class="name">Hétérogénéité de registre</span><span class="effect">Banalisation et grandeur cohabitent — innovation d'Anouilh.</span></div>
+    <div class="fig-row"><span class="n">06</span><span class="ex">« Crache au visage de son père »</span><span class="name">Didascalie dramatique</span><span class="effect">Geste brutal de rupture filiale, violence à laquelle Créon ne pourra plus se relever.</span></div>
+    <div class="fig-row"><span class="n">07</span><span class="ex">« Tu fais quoi ? — Tu vois, je joue. »</span><span class="name">Antiphrase tragique</span><span class="effect">Le jeu masque la mort en marche.</span></div>
+  </div>
+
+  <!-- Examens & Probables -->
+  <div class="sub-head reveal" style="margin-top:100px">
+    <span class="sub-num">05 · Examens</span>
+    <h3>Questions <i>régionales</i> & probables 2026</h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="qa-grid">
+    <article class="qa-card reveal">
+      <span class="label">Examen 2014 · Rabat-Salé-Kénitra</span>
+      <h5>Texte support · Antigone–Ismène (pp. 24-26)</h5>
+      <p style="font-size:14px;color:var(--text-2);line-height:1.7">Dernière occurrence d'Antigone à Rabat-Salé-Kénitra. Onze années écoulées — probabilité statistique maximale pour 2026.</p>
+      <div class="plan">
+        <strong>Types de questions probables (ordre fixe)</strong>
+        <ul>
+          <li>1. Auteur / titre / genre / siècle — Anouilh / Antigone / tragédie / XXe</li>
+          <li>2. Situation : avant ou après la transgression ? rapport avec Créon ?</li>
+          <li>3. Vrai/faux : sur Polynice, Étéocle, Créon, l'oracle, le contexte</li>
+          <li>4. Indices du conflit dialogique</li>
+          <li>5. Type de scène : confrontation / pathétique / tragique</li>
+          <li>6. Figure : antithèse Antigone/Ismène, anaphores du refus</li>
+          <li>7. Transformation : discours indirect d'une réplique</li>
+          <li>8. Champ lexical : mort, révolte, devoir, famille</li>
+          <li>9. Êtes-vous pour Antigone ou Ismène ?</li>
+          <li>10. Question d'ouverture</li>
+        </ul>
+      </div>
+    </article>
+    <article class="qa-card crimson reveal reveal-d2">
+      <span class="label">Probable 2026 · sujet n°1</span>
+      <h5>« Êtes-vous pour Antigone ou pour Créon ? »</h5>
+      <p class="q">Sujet récurrent et non saturé. Recommandé pour Loubna.</p>
+      <div class="plan">
+        <strong>Introduction</strong>
+        <p>Dans la tragédie d'Anouilh, deux logiques s'affrontent : la révolte absolue d'Antigone, la raison d'État de Créon. Pour qui choisir ?</p>
+        <strong>Thèse · pour Antigone</strong>
+        <ul>
+          <li>Argument : refuser l'injustice est un devoir moral</li>
+          <li>Exemple œuvre : refus du bonheur médiocre (sc. 11)</li>
+          <li>Exemple réel : résistants 1940-44, dissidents, lanceurs d'alerte</li>
+        </ul>
+        <strong>Antithèse · pour Créon</strong>
+        <ul>
+          <li>Argument : un État sans loi sombre dans le chaos</li>
+          <li>Exemple œuvre : sauver la cité après la guerre fratricide</li>
+          <li>Exemple réel : nécessité du compromis politique en démocratie</li>
+        </ul>
+        <strong>Synthèse</strong>
+        <p>Antigone et Créon ne sont pas exclusifs : il faut le courage du non absolu et la sagesse du oui mesuré. Une société mûre laisse place aux deux.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="qa-grid" style="margin-top:30px">
+    <article class="qa-card ocean reveal">
+      <span class="label">Probable 2026 · sujet n°2</span>
+      <h5>« La violence est-elle une bonne solution aux conflits ? »</h5>
+      <p class="q">« Pour régler son problème avec Antigone, Créon recourt à la violence. Pensez-vous que l'usage de la force soit une bonne solution aux conflits ? »</p>
+      <div class="plan">
+        <strong>Thèse · non</strong>
+        <ul>
+          <li>La violence engendre la violence : Hémon crache, Eurydice se tranche, la spirale est sans fin</li>
+          <li>Elle prive du temps du dialogue qui aurait permis le compromis</li>
+          <li>Exemple réel : conflits internationaux, guerres civiles</li>
+        </ul>
+        <strong>Antithèse · parfois nécessaire</strong>
+        <ul>
+          <li>Légitime défense, protection des innocents</li>
+          <li>Exemple : résistance armée face à un régime criminel</li>
+        </ul>
+        <strong>Synthèse</strong>
+        <p>La violence n'est qu'un ultime recours quand toutes les voies du dialogue ont échoué — jamais une « solution ».</p>
+      </div>
+    </article>
+    <article class="qa-card reveal reveal-d2">
+      <span class="label">Probable 2026 · sujet n°3</span>
+      <h5>« Bonheur absolu ou bonheur réaliste ? »</h5>
+      <p class="q">« Quelle est votre conception du bonheur : celle d'Antigone (absolue) ou celle de Créon (réaliste) ? »</p>
+      <div class="plan">
+        <strong>Thèse · le bonheur d'Antigone</strong>
+        <ul>
+          <li>Un bonheur intact, sans compromis, fidèle à soi</li>
+          <li>« Tout ou rien » — exigence morale élevée</li>
+          <li>Exemple : artistes, créateurs, idéalistes</li>
+        </ul>
+        <strong>Antithèse · le bonheur de Créon</strong>
+        <ul>
+          <li>Bonheur du quotidien : « un livre, un enfant, un outil, un banc »</li>
+          <li>Réaliste, durable, transmissible</li>
+          <li>Exemple : familles ordinaires, attachements simples</li>
+        </ul>
+        <strong>Synthèse</strong>
+        <p>Le bonheur idéal combine la fidélité à ses valeurs (Antigone) et l'acceptation lucide du quotidien (Créon).</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- Méthode -->
+  <div class="method-strip reveal" style="margin-top:60px">
+    <div><div class="step-n">01</div><h6>Situer</h6><p>Avant ou après la transgression ? Avant ou après la confrontation Créon ? Pré ou post-morts ?</p></div>
+    <div><div class="step-n">02</div><h6>Identifier</h6><p>Conflit dialogique entre quels personnages ? Antigone-Ismène, Antigone-Créon, Hémon-Créon ?</p></div>
+    <div><div class="step-n">03</div><h6>Citer</h6><p>Une réplique-clé sortie de la scène, montrer le procédé (antithèse, anaphore, refus).</p></div>
+    <div><div class="step-n">04</div><h6>Thématiser</h6><p>Bonheur, pouvoir, révolte, destin — choisir un thème majeur et le déployer.</p></div>
+  </div>
+</section>
+
+<!-- ====================================
+     LANGUE FRANÇAISE
+     ==================================== -->
+<section class="section" id="langue">
+  <div class="section-head">
+    <div class="left">
+      <div class="section-kicker reveal">Langue française · technique</div>
+      <h2 class="reveal">Les <i>automatismes</i> qui rapportent des points</h2>
+      <p class="reveal reveal-d2">Trois exercices reviennent presque chaque année à Rabat-Salé-Kénitra : <strong>discours direct → indirect</strong>, <strong>figure de style + effet</strong>, <strong>champ lexical / sentiment</strong>. Maîtriser ces trois mécaniques garantit 3 points sur 10 dès la première lecture du texte.</p>
+    </div>
+    <div class="right reveal reveal-d3">
+      <b>3 pts</b>
+      <span>en mécanique</span>
+    </div>
+  </div>
+
+  <div class="lang-grid">
+    <article class="lang-card reveal">
+      <div class="lc-num">01 · Grammaire</div>
+      <h4>Constructions</h4>
+      <ul>
+        <li>Discours direct ↔ indirect</li>
+        <li>Voix active ↔ passive</li>
+        <li>Subordonnée relative, complétive, circonstancielle</li>
+        <li>Cause, conséquence, but, opposition</li>
+        <li>Nominalisation</li>
+      </ul>
+    </article>
+    <article class="lang-card reveal reveal-d2">
+      <div class="lc-num">02 · Conjugaison</div>
+      <h4>Temps & modes</h4>
+      <ul>
+        <li>Concordance des temps au passé</li>
+        <li>Passé simple / imparfait / plus-que-parfait</li>
+        <li>Conditionnel présent et passé</li>
+        <li>Subjonctif après doute ou souhait</li>
+      </ul>
+    </article>
+    <article class="lang-card reveal reveal-d3">
+      <div class="lc-num">03 · Lexique</div>
+      <h4>Vocabulaire & registres</h4>
+      <ul>
+        <li>Champs lexicaux : solitude, peur, mort, prison, famille, justice, révolte, bonheur, religion, enfance</li>
+        <li>Synonymes, antonymes</li>
+        <li>Homophones grammaticaux (a/à, ou/où, on/ont, se/ce)</li>
+        <li>Modalisation, registre, focalisation</li>
+      </ul>
+    </article>
+  </div>
+
+  <!-- Tableau discours indirect -->
+  <div class="sub-head reveal" style="margin-top:80px">
+    <span class="sub-num">A · Le plus fréquent</span>
+    <h3>Discours <i>direct</i> → discours <i>indirect</i></h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="gram-table reveal">
+    <table>
+      <thead><tr><th>Catégorie</th><th>Discours direct</th><th>Discours indirect</th></tr></thead>
+      <tbody>
+        <tr><td>Présent</td><td class="from">je sais</td><td class="to">il / elle savait</td></tr>
+        <tr><td>Passé composé</td><td class="from">j'ai compris</td><td class="to">il / elle avait compris</td></tr>
+        <tr><td>Futur simple</td><td class="from">je viendrai</td><td class="to">il / elle viendrait (conditionnel)</td></tr>
+        <tr><td>Futur antérieur</td><td class="from">j'aurai fini</td><td class="to">il / elle aurait fini</td></tr>
+        <tr><td>Impératif</td><td class="from">« Pars ! »</td><td class="to">de + infinitif → il lui demanda de partir</td></tr>
+        <tr><td>Question fermée</td><td class="from">« Viens-tu ? »</td><td class="to">il lui demanda <strong>si</strong> elle venait</td></tr>
+        <tr><td>Question avec qu'est-ce que</td><td class="from">« Que fais-tu ? »</td><td class="to">il lui demanda <strong>ce qu'</strong>elle faisait</td></tr>
+        <tr><td>Question avec qu'est-ce qui</td><td class="from">« Qu'est-ce qui se passe ? »</td><td class="to">il lui demanda <strong>ce qui</strong> se passait</td></tr>
+        <tr><td>1ère personne</td><td class="from">je / mon / mien</td><td class="to">il / elle / son / sien</td></tr>
+        <tr><td>Adverbes de lieu</td><td class="from">ici</td><td class="to">là</td></tr>
+        <tr><td>Aujourd'hui</td><td class="from">aujourd'hui</td><td class="to">ce jour-là</td></tr>
+        <tr><td>Demain</td><td class="from">demain</td><td class="to">le lendemain</td></tr>
+        <tr><td>Hier</td><td class="from">hier</td><td class="to">la veille</td></tr>
+        <tr><td>Maintenant</td><td class="from">maintenant</td><td class="to">à ce moment-là / alors</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <article class="glass reveal" style="margin-top:30px">
+    <h4>Exemple corrigé · Examen 2016 Rabat</h4>
+    <p style="font-style:italic;color:var(--gold-2)">« Je sais bien lire, a-t-elle répondu. Ma mère me fait lire mes lettres. »</p>
+    <p style="margin-top:14px">→ Elle a répondu <strong>qu'elle savait bien lire</strong> et <strong>que sa mère lui faisait lire</strong> ses lettres.</p>
+  </article>
+
+  <!-- Voix passive -->
+  <div class="sub-head reveal" style="margin-top:80px">
+    <span class="sub-num">B · Transformation</span>
+    <h3>Voix <i>active</i> ↔ voix <i>passive</i></h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="gram-table reveal">
+    <table>
+      <thead><tr><th>Règle</th><th>Voix active</th><th>Voix passive</th></tr></thead>
+      <tbody>
+        <tr><td>Sujet ↔ complément d'agent</td><td class="from">Antigone enterre Polynice.</td><td class="to">Polynice est enterré <strong>par</strong> Antigone.</td></tr>
+        <tr><td>COD ↔ sujet passif</td><td class="from">Les gardes arrêtent Antigone.</td><td class="to">Antigone <strong>est arrêtée</strong> par les gardes.</td></tr>
+        <tr><td>Verbe → être + p.p. accordé</td><td class="from">Hugo a écrit ce roman.</td><td class="to">Ce roman <strong>a été écrit</strong> par Hugo.</td></tr>
+        <tr><td>Sujet « on » → complément effacé</td><td class="from">On a publié le livre en 1829.</td><td class="to">Le livre <strong>a été publié</strong> en 1829.</td></tr>
+        <tr><td>Présent</td><td class="from">Sefrioui décrit la médina.</td><td class="to">La médina <strong>est décrite</strong> par Sefrioui.</td></tr>
+        <tr><td>Imparfait</td><td class="from">Lalla Zoubida grondait son fils.</td><td class="to">Son fils <strong>était grondé</strong> par Lalla Zoubida.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Subjonctif -->
+  <div class="sub-head reveal" style="margin-top:80px">
+    <span class="sub-num">C · Mode subjonctif</span>
+    <h3>Le <i>subjonctif</i> · déclencheurs</h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="gram-table reveal">
+    <table>
+      <thead><tr><th>Type d'expression</th><th>Exemples</th><th>Verbe</th></tr></thead>
+      <tbody>
+        <tr><td>Souhait, volonté</td><td class="from">Je veux que, je souhaite que, je désire que</td><td class="to">+ subjonctif</td></tr>
+        <tr><td>Doute, incertitude</td><td class="from">Je doute que, je ne crois pas que, il n'est pas sûr que</td><td class="to">+ subjonctif</td></tr>
+        <tr><td>Émotion</td><td class="from">Je suis content que, il est triste que, je regrette que</td><td class="to">+ subjonctif</td></tr>
+        <tr><td>Obligation</td><td class="from">Il faut que, il est nécessaire que</td><td class="to">+ subjonctif</td></tr>
+        <tr><td>Conjonctions de but</td><td class="from">afin que, pour que, de sorte que</td><td class="to">+ subjonctif</td></tr>
+        <tr><td>Conjonctions de temps</td><td class="from">avant que, jusqu'à ce que, en attendant que</td><td class="to">+ subjonctif</td></tr>
+        <tr><td>Concession</td><td class="from">bien que, quoique, sans que</td><td class="to">+ subjonctif</td></tr>
+        <tr><td>Condition</td><td class="from">à condition que, pourvu que, à moins que</td><td class="to">+ subjonctif</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 12 figures -->
+  <div class="sub-head reveal" style="margin-top:80px">
+    <span class="sub-num">D · Les 12 figures</span>
+    <h3>Figures de <i>style</i> · panorama complet</h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="fig-table reveal">
+    <div class="head"><span>N°</span><span>Définition</span><span>Figure</span><span>Exemple</span></div>
+    <div class="fig-row"><span class="n">01</span><span class="effect">Rapprochement avec un outil (comme, tel que, ainsi que)</span><span class="name">Comparaison</span><span class="ex">« Elle me jeta comme un paquet »</span></div>
+    <div class="fig-row"><span class="n">02</span><span class="effect">Identification sans outil de comparaison</span><span class="name">Métaphore</span><span class="ex">« Ma mémoire était une cire fraîche »</span></div>
+    <div class="fig-row"><span class="n">03</span><span class="effect">Objet / animal → traits humains</span><span class="name">Personnification</span><span class="ex">« Le soleil en robe d'or s'attardait »</span></div>
+    <div class="fig-row"><span class="n">04</span><span class="effect">Exagération volontaire</span><span class="name">Hyperbole</span><span class="ex">« Ma mère fondit sur moi »</span></div>
+    <div class="fig-row"><span class="n">05</span><span class="effect">Dire moins pour suggérer plus</span><span class="name">Litote</span><span class="ex">« Ma solitude ne date pas d'hier »</span></div>
+    <div class="fig-row"><span class="n">06</span><span class="effect">Succession en intensité croissante</span><span class="name">Gradation</span><span class="ex">« Sombre, désert, désespéré »</span></div>
+    <div class="fig-row"><span class="n">07</span><span class="effect">Opposition de deux termes</span><span class="name">Antithèse</span><span class="ex">« Eau bouillante et eau glacée »</span></div>
+    <div class="fig-row"><span class="n">08</span><span class="effect">Deux mots contraires associés</span><span class="name">Oxymore</span><span class="ex">« Obscure clarté » (Corneille)</span></div>
+    <div class="fig-row"><span class="n">09</span><span class="effect">Répétition d'un même mot en début</span><span class="name">Anaphore</span><span class="ex">« Condamné à mort ! Condamné à mort ! »</span></div>
+    <div class="fig-row"><span class="n">10</span><span class="effect">Suite d'éléments coordonnés</span><span class="name">Énumération</span><span class="ex">« Le voile, la robe, les sandales, le ceinturon »</span></div>
+    <div class="fig-row"><span class="n">11</span><span class="effect">Dire en plusieurs mots ce qu'un seul suffirait</span><span class="name">Périphrase</span><span class="ex">« Le roi des animaux » (le lion)</span></div>
+    <div class="fig-row"><span class="n">12</span><span class="effect">La partie pour le tout, l'effet pour la cause</span><span class="name">Métonymie</span><span class="ex">« Boire un verre » (le contenu)</span></div>
+  </div>
+
+  <!-- Interactive quiz -->
+  <div class="quiz reveal" id="figuresQuiz">
+    <div class="quiz-head">
+      <h4>Quiz · reconnaître la <i>figure de style</i></h4>
+      <div class="quiz-score"><span>Score</span><b id="quizScoreVal">0 / 0</b></div>
+    </div>
+    <div class="quiz-q">
+      <div class="quiz-counter" id="quizCounter">Question 1 / 10</div>
+      <div class="quiz-text" id="quizText">—</div>
+      <div class="quiz-opts" id="quizOpts"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <button class="quiz-next" id="quizNext" disabled>Question suivante →</button>
+    </div>
+  </div>
+
+  <!-- Production écrite méthodologie -->
+  <div class="sub-head reveal" style="margin-top:100px">
+    <span class="sub-num">E · 10 points</span>
+    <h3>Production écrite · <i>plan dialectique</i></h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="method-strip reveal">
+    <div><div class="step-n">01</div><h6>Introduction · 4 lignes</h6><p>Accroche en lien avec l'œuvre + reformulation du sujet + annonce du plan dialectique.</p></div>
+    <div><div class="step-n">02</div><h6>Thèse · 8 lignes</h6><p>« Certes... » avec deux arguments et deux exemples (un de l'œuvre, un de la vie réelle).</p></div>
+    <div><div class="step-n">03</div><h6>Antithèse · 8 lignes</h6><p>« Cependant... » avec deux arguments et deux exemples qui nuancent.</p></div>
+    <div><div class="step-n">04</div><h6>Synthèse · 5 lignes</h6><p>Prise de position personnelle nuancée + ouverture sur un sujet voisin.</p></div>
+  </div>
+
+  <article class="glass reveal" style="margin-top:30px">
+    <h4>Connecteurs logiques · à utiliser</h4>
+    <p><strong>Ajout :</strong> de plus, en outre, par ailleurs, d'une part... d'autre part.</p>
+    <p><strong>Cause :</strong> car, en effet, parce que, étant donné que, puisque.</p>
+    <p><strong>Conséquence :</strong> donc, par conséquent, ainsi, c'est pourquoi.</p>
+    <p><strong>Opposition :</strong> mais, cependant, néanmoins, toutefois, en revanche.</p>
+    <p><strong>Illustration :</strong> par exemple, ainsi, notamment, à titre d'illustration.</p>
+    <p><strong>Conclusion :</strong> en somme, en définitive, finalement, pour conclure.</p>
+  </article>
+</section>
+
+<!-- ====================================
+     التربية الإسلامية (RTL)
+     ==================================== -->
+<section class="islam" id="islam">
+  <div class="section-head">
+    <div class="left">
+      <div class="section-kicker reveal">التربية الإسلامية · أولى باك آداب</div>
+      <h2 class="reveal">منهجية ومداخل الامتحان الجهوي</h2>
+      <p class="reveal reveal-d2">المدة ساعة ونصف · المعامل 2 · النقطة على 20. الامتحان يعتمد على <strong>وضعية مشكلة</strong> (نص واقعي + مهمات/أسئلة) تستدعي تعبئة عدة مداخل في الإجابة الواحدة.</p>
+    </div>
+    <div class="right reveal reveal-d3">
+      <b>1h30</b>
+      <span>المعامل · 2</span>
+    </div>
+  </div>
+
+  <!-- Madakhil tabs -->
+  <div class="madakhil reveal" id="madakhilTabs">
+    <div class="madkhal-tab active" data-tab="m1"><span class="num">01</span><h4>مدخل التزكية</h4></div>
+    <div class="madkhal-tab" data-tab="m2"><span class="num">02</span><h4>مدخل الاقتداء</h4></div>
+    <div class="madkhal-tab" data-tab="m3"><span class="num">03</span><h4>مدخل الاستجابة</h4></div>
+    <div class="madkhal-tab" data-tab="m4"><span class="num">04</span><h4>مدخل القسط</h4></div>
+    <div class="madkhal-tab" data-tab="m5"><span class="num">05</span><h4>مدخل الحكمة</h4></div>
+  </div>
+
+  <div class="madkhal-content reveal">
+
+    <!-- مدخل 1 : التزكية -->
+    <div class="madkhal-pane active" data-pane="m1">
+      <h5>المدخل الأول · التزكية</h5>
+      <p><strong>سورة يوسف</strong> سورة مكية، 111 آية، تروي القصة كاملة في سياق واحد. قيمها: الصبر، الإيمان بالغيب، العفة، العفو، التسامح، التوكل، إعمار الأرض، الكفاءة. تُقسَّم في المقرر إلى <strong>ستة أشطر</strong>: (1-21)، (22-42)، (43-57)، (58-76)، (77-93)، (94-111).</p>
+
+      <h6>الدرس 1 · الإيمان والغيب</h6>
+      <p><strong>مفهوم الإيمان:</strong> لغةً التصديق، شرعاً تصديق قلبي يقيني (اعتقاد بالقلب + قول باللسان + عمل بالجوارح).</p>
+      <p><strong>أنواع الغيب:</strong> نسبي (قابل للظهور) / مطلق (محجوب: علم الساعة، الأرواح، القدر).</p>
+      <p><strong>أثر الإيمان بالغيب:</strong> يهدي النفس، يقوي الصبر، يحرّر من الخوف.</p>
+      <span class="aya">﴿ٱلَّذِينَ يُؤْمِنُونَ بِٱلْغَيْبِ وَيُقِيمُونَ ٱلصَّلَاةَ﴾ — البقرة: 3</span>
+
+      <h6>الدرس 2 · الإيمان والعلم</h6>
+      <p><strong>العلاقة:</strong> لا تعارض بين العلم الصحيح والإيمان الحق.</p>
+      <p><strong>الإسلام يدعو إلى العلم:</strong> أول كلمة نزلت ﴿ٱقْرَأْ﴾؛ ﴿وَقُلْ رَبِّ زِدْنِي عِلْمًا﴾.</p>
+      <p><strong>مثال يوسف:</strong></p>
+      <span class="aya">﴿وَلَمَّا بَلَغَ أَشُدَّهُۥ ءَاتَيْنَٰهُ حُكْمًا وَعِلْمًا﴾</span>
+
+      <h6>الدرس 3 · الإيمان والفلسفة</h6>
+      <p><strong>الفلسفة:</strong> لغةً من فيلو (محبة) + سوفيا (الحكمة)؛ النظر العقلي المحض.</p>
+      <p><strong>الفلسفة الراشدة:</strong> تجمع بين المعقول والمنقول دون تعارض.</p>
+      <p><strong>الإسلام يقدّر العقل</strong> ويذم التقليد الأعمى:</p>
+      <span class="aya">﴿أَفَلَا تَعْقِلُونَ﴾</span>
+
+      <h6>الدرس 4 · الإيمان وعمارة الأرض</h6>
+      <p><strong>الاستخلاف:</strong></p>
+      <span class="aya">﴿وَإِذْ قَالَ رَبُّكَ لِلْمَلَٰٓئِكَةِ إِنِّى جَاعِلٌ فِى ٱلْأَرْضِ خَلِيفَةً﴾</span>
+      <p><strong>مفهوم العمارة:</strong> المادية (بناء، صناعة، فلاحة) والمعنوية (نشر الخير والعدل).</p>
+      <p><strong>مثال يوسف:</strong></p>
+      <span class="aya">﴿ٱجْعَلْنِى عَلَىٰ خَزَآئِنِ ٱلْأَرْضِ إِنِّى حَفِيظٌ عَلِيمٌ﴾</span>
+    </div>
+
+    <!-- مدخل 2 : الاقتداء -->
+    <div class="madkhal-pane" data-pane="m2">
+      <h5>المدخل الثاني · الاقتداء (السيرة)</h5>
+
+      <h6>الدرس 1 · صلح الحديبية وفتح مكة</h6>
+      <p><strong>صلح الحديبية (6 هـ):</strong> هدنة عشر سنوات وعودة المسلمين دون عمرة.</p>
+      <p><strong>الدروس:</strong> الحكمة، الصبر، الثقة في وعد الله، أولوية السلم.</p>
+      <p><strong>فتح مكة (8 هـ):</strong> العفو عند المقدرة:</p>
+      <span class="aya">﴿ٱذْهَبُوا۟ فَأَنتُمُ ٱلطُّلَقَآءُ﴾</span>
+
+      <h6>الدرس 2 · الرسول ﷺ مفاوضاً ومستشيراً</h6>
+      <p><strong>التفاوض:</strong> تبادل الرأي مع المخالفين للوصول إلى اتفاق.</p>
+      <p><strong>التشاور:</strong> طلب النصح من أهل الرأي.</p>
+      <p><strong>نماذج:</strong> استشارة سعد بن معاذ في غزوة بدر؛ استشارة أم سلمة في الحديبية.</p>
+      <p><strong>فوائد الشورى:</strong> ترسيخ المسؤولية الجماعية، تجنب الاستبداد.</p>
+
+      <h6>الدرس 3 · عثمان بن عفان · قوة البذل والحياء</h6>
+      <p><strong>البذل:</strong> جهّز جيش العسرة بألف بعير وألف دينار؛ اشترى بئر رومة؛ وسّع المسجد النبوي.</p>
+      <p><strong>الحياء:</strong></p>
+      <span class="hadith">«أصدق أمتي حياءً عثمان» — رواه الترمذي</span>
+      <p><strong>الدروس:</strong> الجود والإنفاق، الحياء صفة إيمانية.</p>
+
+      <h6>الدرس 4 · الرسول ﷺ في بيته</h6>
+      <p><strong>معاملته لأهله:</strong> الرفق، المعاونة، المداعبة، العدل.</p>
+      <span class="hadith">«خيركم خيركم لأهله، وأنا خيركم لأهلي» — رواه الترمذي وابن ماجه</span>
+      <p><strong>الدروس:</strong> الأسرة قائمة على المودة والرحمة.</p>
+    </div>
+
+    <!-- مدخل 3 : الاستجابة -->
+    <div class="madkhal-pane" data-pane="m3">
+      <h5>المدخل الثالث · الاستجابة (فقه الأسرة)</h5>
+
+      <h6>الدرس 1 · الزواج · الأحكام والمقاصد</h6>
+      <p><strong>التعريف:</strong> الرابطة الشرعية بين الرجل والمرأة.</p>
+      <p><strong>الأركان:</strong> المحل، الصيغة، الولي، الشهود، الصداق.</p>
+      <p><strong>الشروط:</strong> الأهلية، انتفاء الموانع، الرضا.</p>
+      <p><strong>المقاصد:</strong> السكن والمودة، النسل، الإحصان.</p>
+
+      <h6>الدرس 2 · الطلاق · الأحكام والمقاصد</h6>
+      <p><strong>التعريف:</strong> حل ميثاق الزوجية تحت رقابة القضاء.</p>
+      <p><strong>حكمه:</strong> مباح لكن مكروه:</p>
+      <span class="hadith">«أبغض الحلال إلى الله الطلاق»</span>
+      <p><strong>الشروط:</strong> استنفاد الإصلاح، إيقاعه في طُهر، طلقة واحدة.</p>
+      <p><strong>الأنواع:</strong> رجعي، بائن، خلع.</p>
+      <p><strong>العدة:</strong> فترة انتظار شرعية.</p>
+
+      <h6>الدرس 3 · رعاية الأطفال وحقوقهم</h6>
+      <ul>
+        <li>حق الحياة</li>
+        <li>حق النسب</li>
+        <li>حق الرضاعة</li>
+        <li>حق التسمية الحسنة</li>
+        <li>حق التربية</li>
+        <li>حق النفقة</li>
+        <li>حق العدل بين الإخوة</li>
+      </ul>
+
+      <h6>الدرس 4 · الأسرة نواة المجتمع</h6>
+      <p><strong>دور الأسرة:</strong> التربية، التضامن، نقل القيم.</p>
+      <p><strong>التحديات:</strong> التفكك، الطلاق، تأثير وسائل التواصل.</p>
+      <p><strong>الحلول:</strong> التواصل، الحوار، التزام القيم.</p>
+    </div>
+
+    <!-- مدخل 4 : القسط -->
+    <div class="madkhal-pane" data-pane="m4">
+      <h5>المدخل الرابع · القسط (الحقوق)</h5>
+
+      <h6>الدرس 1 · حق الله · الأمانة والمسؤولية</h6>
+      <p><strong>الأمانة:</strong> حقوق الله (العبادات) وحقوق العباد.</p>
+      <p><strong>المسؤولية:</strong></p>
+      <span class="hadith">«كلكم راعٍ وكلكم مسؤول عن رعيته» — متفق عليه</span>
+      <span class="aya">﴿إِنَّ ٱللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا۟ ٱلْأَمَٰنَٰتِ﴾ — النساء: 58</span>
+
+      <h6>الدرس 2 · حق النفس · الصبر واليقين</h6>
+      <p><strong>أنواع الصبر:</strong> على الطاعة / عن المعصية / على البلاء.</p>
+      <p><strong>اليقين:</strong> الثبوت وعدم الشك.</p>
+      <p><strong>المثال:</strong> صبر يوسف في البئر والسجن.</p>
+      <span class="aya">﴿وَجَعَلْنَا مِنْهُمْ أَئِمَّةً يَهْدُونَ بِأَمْرِنَا لَمَّا صَبَرُوا۟﴾ — السجدة: 24</span>
+
+      <h6>الدرس 3 · حق الغير · العفة والحياء</h6>
+      <p><strong>العفة:</strong> ضبط النفس عن الشهوات المحرمة.</p>
+      <p><strong>مثال يوسف:</strong></p>
+      <span class="aya">﴿وَرَٰوَدَتْهُ ٱلَّتِى هُوَ فِى بَيْتِهَا عَن نَّفْسِهِۦ... قَالَ مَعَاذَ ٱللَّهِ﴾</span>
+      <span class="hadith">«الحياء شعبة من الإيمان» — متفق عليه</span>
+
+      <h6>الدرس 4 · حق البيئة · التوسط والاعتدال</h6>
+      <p><strong>المفهوم:</strong> عدم الإسراف ولا التقتير.</p>
+      <span class="aya">﴿وَلَا تُسْرِفُوٓا۟ إِنَّهُۥ لَا يُحِبُّ ٱلْمُسْرِفِينَ﴾</span>
+      <span class="aya">﴿وَلَا تُفْسِدُوا۟ فِى ٱلْأَرْضِ بَعْدَ إِصْلَٰحِهَا﴾</span>
+      <p><strong>التطبيقات:</strong> ترشيد الماء، حماية الغطاء النباتي، الحفاظ على التنوع البيولوجي.</p>
+    </div>
+
+    <!-- مدخل 5 : الحكمة -->
+    <div class="madkhal-pane" data-pane="m5">
+      <h5>المدخل الخامس · الحكمة</h5>
+
+      <h6>الدرس 1 · الكفاءة والاستحقاق · أساس التكليف</h6>
+      <p><strong>المبدأ:</strong> التكليف بالأهلية لا بالمحاباة.</p>
+      <p><strong>مثال يوسف:</strong></p>
+      <span class="aya">﴿إِنِّى حَفِيظٌ عَلِيمٌ﴾</span>
+      <span class="hadith">«إذا وُسِّد الأمر إلى غير أهله فانتظر الساعة» — رواه البخاري</span>
+
+      <h6>الدرس 2 · العفو والتسامح</h6>
+      <p><strong>النماذج:</strong> عفو يوسف عن إخوته:</p>
+      <span class="aya">﴿لَا تَثْرِيبَ عَلَيْكُمُ ٱلْيَوْمَ﴾</span>
+      <p>عفو النبي ﷺ في فتح مكة: ﴿ٱذْهَبُوا۟ فَأَنتُمُ ٱلطُّلَقَآءُ﴾.</p>
+
+      <h6>الدرس 3 · وقاية المجتمع من تفشي الفواحش</h6>
+      <p><strong>الفواحش:</strong> الزنا، الفحش في القول.</p>
+      <p><strong>الوقاية:</strong> غض البصر، الزواج، التربية الأخلاقية.</p>
+      <span class="aya">﴿وَلَا تَقْرَبُوا۟ ٱلزِّنَىٰٓ إِنَّهُۥ كَانَ فَٰحِشَةً وَسَآءَ سَبِيلًا﴾</span>
+
+      <h6>الدرس 4 · حديث السبعة الذين يظلهم الله</h6>
+      <span class="hadith">«سبعة يظلهم الله في ظله يوم لا ظل إلا ظله: الإمام العادل، وشاب نشأ في عبادة الله، ورجل قلبه معلق بالمساجد، ورجلان تحابا في الله اجتمعا عليه وتفرقا عليه، ورجل دعته امرأة ذات منصب وجمال فقال إني أخاف الله، ورجل تصدق بصدقة فأخفاها حتى لا تعلم شماله ما تنفق يمينه، ورجل ذكر الله خالياً ففاضت عيناه» — متفق عليه</span>
+    </div>
+
+  </div>
+
+  <!-- Wadia 2025 -->
+  <div class="wadia reveal">
+    <span class="label">Examen Régional 2025 · Rabat-Salé-Kénitra</span>
+    <h4>وضعية مشكلة 2025 · السلوكات المهلكة</h4>
+    <p><strong>السياق:</strong> جلسة نقاشية تحسيسية بمناسبة <strong>اليوم العالمي لمكافحة التدخين (31 ماي)</strong> تحت شعار:</p>
+    <span class="aya">﴿وَلَا تُلْقُوا بِأَيْدِيكُمْ إِلَى ٱلتَّهْلُكَةِ وَأَحْسِنُوا﴾ — البقرة: 195</span>
+    <p>حول السلوكات المهلكة: التدخين، الإدمان على مواقع التواصل، العنف، السرقة، الممنوعات.</p>
+
+    <p><strong>المداخل المعبَّأة:</strong></p>
+    <ul>
+      <li><strong>الاستجابة:</strong> الاستخلاف في الأرض (الإيمان، العلم النافع، العمل الصالح)</li>
+      <li><strong>القسط:</strong> الصبر واليقين، العفة والحياء</li>
+      <li><strong>الحكمة:</strong> العفو والتسامح، وقاية المجتمع من الفواحش، السبعة الذين يظلهم الله</li>
+      <li><strong>الاقتداء:</strong> النبي ﷺ ويوسف عليه السلام نموذجين</li>
+    </ul>
+
+    <p><strong>موقف التلميذ المعترض:</strong></p>
+    <div class="moqtataf">«إنّ ما تعانيه المجتمعات المسلمة... سببه ضعف عناية الإسلام بنبذ الخلاف والشدة والعنف...»</div>
+
+    <p><strong>السؤال الأول (نصاً):</strong> «حدد المشكلة التي أثارها تعقيب التلميذ في سياق الوضعية أعلاه».</p>
+
+    <p><strong>التفنيد النموذجي:</strong></p>
+    <ol>
+      <li>الإسلام شامل في معالجة الأسرة (مدخل الاستجابة كاملاً): أركان الزواج، الطلاق المقنن، حقوق الأطفال.</li>
+      <li>الإسلام يدعو إلى التسامح والعفو (نموذج صلح الحديبية وفتح مكة): ﴿ٱذْهَبُوا۟ فَأَنتُمُ ٱلطُّلَقَآءُ﴾.</li>
+      <li>الإسلام يحرم العنف الأسري: «خيركم خيركم لأهله، وأنا خيركم لأهلي».</li>
+      <li>الشواهد القرآنية: ﴿وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾ — الروم: 21.</li>
+    </ol>
+  </div>
+
+  <!-- Questions probables 2026 -->
+  <div class="sub-head reveal" style="margin-top:80px;direction:rtl">
+    <span class="sub-num" style="direction:ltr">2026 · المتوقع</span>
+    <h3>الأسئلة <i>المحتملة</i> لسنة 2026</h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="probables-2026">
+    <article class="prob-card reveal"><div class="pn">01</div><h6>وضعية حول الأسرة والطلاق</h6><p>تستدعي مدخل الاستجابة كاملاً (الزواج، الطلاق، حقوق الأطفال، الأسرة نواة المجتمع) مع ربط بمدونة الأسرة المغربية.</p></article>
+    <article class="prob-card reveal reveal-d2"><div class="pn">02</div><h6>وضعية حول البيئة والاعتدال</h6><p>تستدعي مدخل القسط (حق البيئة، التوسط، عدم الإسراف) مع ربط بقضايا المناخ المعاصرة.</p></article>
+    <article class="prob-card reveal reveal-d3"><div class="pn">03</div><h6>وضعية حول الكفاءة والاستحقاق</h6><p>تستدعي مدخل الحكمة (الكفاءة أساس التكليف، يوسف نموذجاً) مع ربط بسوق الشغل والمسؤولية.</p></article>
+    <article class="prob-card reveal reveal-d4"><div class="pn">04</div><h6>وضعية حول حق الطفل</h6><p>تستدعي مدخل الاستجابة (رعاية الأطفال وحقوقهم) مع التركيز على العنف الرقمي والمدرسي.</p></article>
+    <article class="prob-card reveal"><div class="pn">05</div><h6>وضعية حول السيرة</h6><p>تستدعي مدخل الاقتداء (صلح الحديبية أو الرسول ﷺ في بيته) مع استنباط الدروس والقيم.</p></article>
+    <article class="prob-card reveal reveal-d2"><div class="pn">06</div><h6>وضعية حول العفة والحياء</h6><p>تستدعي مدخل القسط (حق الغير، العفة، الحياء) مع نموذج يوسف عليه السلام.</p></article>
+  </div>
+
+  <!-- Méthodologie -->
+  <div class="sub-head reveal" style="margin-top:80px;direction:rtl">
+    <span class="sub-num" style="direction:ltr">منهجية · وضعية مشكلة</span>
+    <h3>منهجية <i>الإجابة</i></h3>
+    <span class="line-d"></span>
+  </div>
+  <div class="method-strip reveal">
+    <div><div class="step-n">01</div><h6 style="font-family:var(--arab-serif)">تحديد المشكلة</h6><p style="font-family:var(--arab)">صياغة استفهامية مركزة تجمع المفاهيم المثارة في الوضعية.</p></div>
+    <div><div class="step-n">02</div><h6 style="font-family:var(--arab-serif)">شرح المفاهيم</h6><p style="font-family:var(--arab)">تعريف لغوي + اصطلاحي + آية / حديث + ربط بالواقع.</p></div>
+    <div><div class="step-n">03</div><h6 style="font-family:var(--arab-serif)">إبداء الرأي</h6><p style="font-family:var(--arab)">الاعتراف بما هو صحيح + تفنيد الخطأ بالحجة + تقديم البديل.</p></div>
+    <div><div class="step-n">04</div><h6 style="font-family:var(--arab-serif)">استنباط الدروس</h6><p style="font-family:var(--arab)">ثلاثة أو أربعة دروس مرقمة + دليل لكل واحد.</p></div>
+  </div>
+</section>
+
+<!-- ====================================
+     EXAMENS RÉGIONAUX
+     ==================================== -->
+<section class="section" id="examens">
+  <div class="section-head">
+    <div class="left">
+      <div class="section-kicker reveal">Annales · Rabat-Salé-Kénitra</div>
+      <h2 class="reveal">Tendances <i>2013–2024</i> & patterns</h2>
+      <p class="reveal reveal-d2">Sur les dix dernières années, l'Académie de Rabat-Salé-Kénitra a alterné entre les trois œuvres, mais a fortement privilégié <strong>Le Dernier Jour d'un Condamné</strong> lors des sessions clés (2013, 2015, 2016) et vient de tester <strong>La Boîte à merveilles</strong> (2024). Statistiquement, <strong>Antigone est l'œuvre la plus probable</strong> pour 2026 — non testée depuis 2014.</p>
+    </div>
+    <div class="right reveal reveal-d3">
+      <b>11 ans</b>
+      <span>depuis Antigone</span>
+    </div>
+  </div>
+
+  <div class="exams-table reveal">
+    <div class="er-head"><span>Année</span><span>Œuvre support</span><span>Passage / chapitre</span><span>Statut</span></div>
+    <div class="er-row"><span class="yr">2013</span><span class="work">Le Dernier Jour d'un Condamné</span><span class="desc">Ch. 48 — vers l'échafaud, charrette, place de Grève.</span><span><span class="tag ocean">Hugo</span></span></div>
+    <div class="er-row"><span class="yr">2014</span><span class="work">Antigone</span><span class="desc">Confrontation Antigone–Ismène (pp. 24-26 édition La Table Ronde).</span><span><span class="tag crimson">Anouilh</span></span></div>
+    <div class="er-row"><span class="yr">2015 R</span><span class="work">Le Dernier Jour d'un Condamné</span><span class="desc">Ch. 2 — le procès, salle d'audience surchauffée.</span><span><span class="tag ocean">Hugo</span></span></div>
+    <div class="er-row"><span class="yr">2016</span><span class="work">Le Dernier Jour d'un Condamné</span><span class="desc">Ch. 43 — la rencontre pivot avec Marie. Question 6 sur la gradation. Question 7 sur le discours indirect.</span><span><span class="tag ocean">Hugo</span></span></div>
+    <div class="er-row"><span class="yr">2017</span><span class="work">Variable</span><span class="desc">Passage variable selon la session — à vérifier dans le PDF AlloSchool.</span><span><span class="tag">À vérifier</span></span></div>
+    <div class="er-row"><span class="yr">2018-19</span><span class="work">La Boîte ou Le Dernier Jour</span><span class="desc">Passages variables — confirmer auprès du professeur du lycée.</span><span><span class="tag">À vérifier</span></span></div>
+    <div class="er-row"><span class="yr">2022</span><span class="work">PDF AlloSchool disponible</span><span class="desc">Contenu exact à consulter sur AlloSchool (section 5857).</span><span><span class="tag">À vérifier</span></span></div>
+    <div class="er-row"><span class="yr">2024</span><span class="work">La Boîte à merveilles</span><span class="desc">Confirmé par titre du corrigé YouTube. Texte exact à consulter.</span><span><span class="tag">Sefrioui</span></span></div>
+    <div class="er-row"><span class="yr">2026</span><span class="work">Antigone (probable)</span><span class="desc">Œuvre la moins testée depuis 2014. Statistiquement la plus probable selon la rotation observée.</span><span><span class="tag crimson">Cible</span></span></div>
+  </div>
+
+  <div class="two-col" style="margin-top:60px">
+    <article class="glass reveal">
+      <h4>Structure type des 10 questions</h4>
+      <ul>
+        <li>Tableau d'identification : auteur / titre / genre / siècle (1 pt)</li>
+        <li>Situation du passage dans l'œuvre (1 pt)</li>
+        <li>Vrai/faux — 4 items sur l'œuvre globale (1 pt)</li>
+        <li>Compréhension : qui ? où ? quoi ? + indices (1 pt)</li>
+        <li>Type de scène / registre (pathétique, tragique, lyrique, dramatique) (1 pt)</li>
+        <li>Figure de style + effet (1 pt)</li>
+        <li>Transformation grammaticale — discours indirect le plus fréquent (1 pt)</li>
+        <li>Champ lexical / sentiment dominant (1 pt)</li>
+        <li>Question d'opinion brève : « Quel effet sur vous ? » (1 pt)</li>
+        <li>Question d'ouverture brève (1 pt)</li>
+      </ul>
+    </article>
+    <article class="glass reveal reveal-d2">
+      <h4>Ressources fiables vérifiées</h4>
+      <p><strong>AlloSchool</strong> · section 5857 — annales et corrigés.</p>
+      <p><strong>Jihawi</strong> · page/rabat-sal-knitra — sujets PDF officiels.</p>
+      <p><strong>profziani.com · profsalmi.com · mastercours.ma</strong> — corrigés signés par enseignants.</p>
+      <p><strong>Moutamadris</strong> — manuels et fiches.</p>
+      <p><strong>FrançaisLycée</strong> (sites.google.com) — méthodologie.</p>
+      <p style="margin-top:14px;color:var(--text-3);font-size:13px"><em>Ces ressources complètent mais ne remplacent pas la vérification auprès du professeur du Lycée Prince Moulay Abdellah.</em></p>
+    </article>
+  </div>
+</section>
+
+<!-- ====================================
+     PLAN OPÉRATIONNEL
+     ==================================== -->
+<section class="section" id="plan">
+  <div class="section-head">
+    <div class="left">
+      <div class="section-kicker reveal">Plan opérationnel · 6 semaines</div>
+      <h2 class="reveal">Organiser les <i>dernières</i> semaines</h2>
+      <p class="reveal reveal-d2">Plan recommandé sur six semaines, avec une routine hebdomadaire et un protocole précis pour le jour de l'épreuve. Trois seuils d'alerte permettent d'identifier un changement de stratégie nécessaire.</p>
+    </div>
+    <div class="right reveal reveal-d3">
+      <b>6 sem.</b>
+      <span>plan complet</span>
+    </div>
+  </div>
+
+  <div class="plan-grid">
+    <article class="plan-card reveal">
+      <div class="pn">Semaines 1–2</div>
+      <h5>La Boîte à merveilles</h5>
+      <p>Relire les 12 chapitres, fiche par personnage, figures des chapitres I, II, VI, IX, XII. Mémoriser l'incipit et la parole de Sidi El Arafi.</p>
+    </article>
+    <article class="plan-card reveal reveal-d2">
+      <div class="pn">Semaines 3–4</div>
+      <h5>Antigone · priorité</h5>
+      <p>Apprendre par cœur les répliques-clés (« Vous me dégoûtez tous », « La vie c'est un livre... »), schéma des 21 scènes, trois confrontations.</p>
+    </article>
+    <article class="plan-card reveal reveal-d3">
+      <div class="pn">Semaines 5–6</div>
+      <h5>Le Dernier Jour</h5>
+      <p>Travailler les chapitres 1-2, 43 (Marie), 49 (final). Mémoriser les 6 arguments contre la peine de mort.</p>
+    </article>
+    <article class="plan-card reveal reveal-d4">
+      <div class="pn">Routine</div>
+      <h5>Chaque semaine</h5>
+      <p>2 examens régionaux passés (Rabat + autres régions) avec corrigés ; 2 chapitres d'éducation islamique ; 3 figures de style + définitions.</p>
+    </article>
+  </div>
+
+  <div class="day-of">
+    <article class="glass reveal">
+      <h4>Jour de l'épreuve · 2 heures</h4>
+      <ul>
+        <li><strong>3 lectures</strong> du texte : une sans surligner, une pour les figures, une pour les sentiments.</li>
+        <li><strong>15 min</strong> pour les 10 questions de l'étude de texte.</li>
+        <li><strong>5 min</strong> pour planifier la production écrite (plan dialectique au brouillon).</li>
+        <li><strong>35 min</strong> pour la rédaction.</li>
+        <li><strong>5 min</strong> pour la relecture (orthographe, conjugaison, ponctuation).</li>
+        <li><strong>La veille :</strong> relire UNIQUEMENT les fiches synthétiques (incipit, scènes-pivots, citations, méthodologie). Ne pas relire les œuvres intégrales.</li>
+      </ul>
+    </article>
+    <article class="glass reveal reveal-d2">
+      <h4>Seuils d'alerte · changer de stratégie</h4>
+      <ul>
+        <li>Moyenne annales blanches <strong>&lt; 12/20</strong> → revoir la méthodologie de l'étude de texte (focus sur questions 6-7 : figure de style et transformation grammaticale).</li>
+        <li>Production écrite notée <strong>&lt; 6/10</strong> en blanc → revoir le plan dialectique et enrichir le stock d'exemples.</li>
+        <li>Éducation islamique <strong>&lt; 12/20</strong> → revoir la mobilisation transversale des مداخل (et non un seul à la fois).</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="pe-block reveal" style="margin-top:60px">
+    <h4>Cinq <i>plans</i> de production écrite à préparer</h4>
+    <div class="pe-grid">
+      <div class="pe-subject">
+        <div class="sub-q">01 · Le bonheur (Antigone vs Créon)</div>
+        <div class="plan-block"><p>Antigone : bonheur absolu, refus du compromis. Créon : bonheur médiocre — livre, enfant, outil, banc. Synthèse : ni totalitarisme moral ni résignation.</p></div>
+      </div>
+      <div class="pe-subject">
+        <div class="sub-q">02 · La peine de mort</div>
+        <div class="plan-block"><p>Six arguments Hugo : Dieu seul, irréversibilité, non-dissuasion, niveau du criminel, torture mentale, brutalisation du peuple.</p></div>
+      </div>
+      <div class="pe-subject">
+        <div class="sub-q">03 · La violence comme solution</div>
+        <div class="plan-block"><p>Créon recourt à la violence (Antigone). La violence engendre la violence (Hémon, Eurydice). Ultime recours, jamais solution.</p></div>
+      </div>
+      <div class="pe-subject">
+        <div class="sub-q">04 · L'émancipation de la femme</div>
+        <div class="plan-block"><p>Femmes de Dar Chouafa illettrées. Moudawana 2004. Synthèse : émancipation + héritage culturel.</p></div>
+      </div>
+      <div class="pe-subject">
+        <div class="sub-q">05 · L'imagination comme refuge</div>
+        <div class="plan-block"><p>Sidi Mohammed et sa Boîte. Bénéfique en respiration, dangereuse en exil permanent.</p></div>
+      </div>
+      <div class="pe-subject">
+        <div class="sub-q">06 · L'écriture engagée</div>
+        <div class="plan-block"><p>Hugo, Beaumarchais, Solzhenitsyne. L'écriture sème ; l'action politique fait pousser.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ====================================
+     FOOTER
+     ==================================== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand reveal">
+      <h3>Loubna<br><i>Khatta</i></h3>
+      <p>Plateforme de révision éditoriale pour l'Examen Régional 1ère Bac Lettres 2026 — Académie Rabat-Salé-Kénitra. Tous les contenus reprennent fidèlement <em>research.md</em> et la documentation officielle du programme MEN.</p>
+    </div>
+    <div class="footer-col reveal reveal-d2">
+      <h6>Œuvres</h6>
+      <ul>
+        <li><a href="#boite">La Boîte à merveilles</a></li>
+        <li><a href="#condamne">Le Dernier Jour d'un Condamné</a></li>
+        <li><a href="#antigone">Antigone</a></li>
+      </ul>
+    </div>
+    <div class="footer-col reveal reveal-d3">
+      <h6>Outils</h6>
+      <ul>
+        <li><a href="#langue">Langue française</a></li>
+        <li><a href="#islam">التربية الإسلامية</a></li>
+        <li><a href="#examens">Annales régionales</a></li>
+        <li><a href="#plan">Plan opérationnel</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="dev-credit">
+      <b>Developed by Aadil Khatta</b>
+      <span>WhatsApp · +212 636 482 105</span>
+      <span>Instagram · @adelkhetta</span>
+    </div>
+    <div class="copy">© 2026 · Lycée Prince Moulay Abdellah · Rabat-Salé-Kénitra</div>
+  </div>
+</footer>
+
+<!-- ============================================
+     CDN Libraries
+     ============================================ -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+
+<script>
+/* ============================================
+   1. LENIS SMOOTH SCROLL
+   ============================================ */
+let lenis;
+try {
+  lenis = new Lenis({
+    duration: 1.4,
+    easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    smoothTouch: false,
+  });
+  function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+  if (typeof ScrollTrigger !== "undefined") {
+    lenis.on('scroll', ScrollTrigger.update);
+  }
+} catch(e){ /* fallback to native */ }
+
+/* ============================================
+   2. THREE.JS PARTICLE FIELD
+   ============================================ */
+(function initThree(){
+  if (typeof THREE === "undefined") return;
+  const canvas = document.getElementById('bg-canvas');
+  if (!canvas) return;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 1000);
+  camera.position.z = 5;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  // particles
+  const count = 1200;
+  const positions = new Float32Array(count * 3);
+  const sizes = new Float32Array(count);
+  for (let i = 0; i < count; i++){
+    positions[i*3]   = (Math.random()-0.5) * 16;
+    positions[i*3+1] = (Math.random()-0.5) * 12;
+    positions[i*3+2] = (Math.random()-0.5) * 12;
+    sizes[i] = Math.random() * 2.0 + 0.4;
+  }
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geom.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+  // Sprite-like point material with golden color
+  const mat = new THREE.PointsMaterial({
+    color: 0xd4a574,
+    size: 0.025,
+    sizeAttenuation: true,
+    transparent: true,
+    opacity: 0.75,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const points = new THREE.Points(geom, mat);
+  scene.add(points);
+
+  // crimson secondary
+  const mat2 = new THREE.PointsMaterial({
+    color: 0xc8425a,
+    size: 0.018,
+    sizeAttenuation: true,
+    transparent: true,
+    opacity: 0.55,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const positions2 = new Float32Array(500 * 3);
+  for (let i = 0; i < 500; i++){
+    positions2[i*3]   = (Math.random()-0.5) * 14;
+    positions2[i*3+1] = (Math.random()-0.5) * 10;
+    positions2[i*3+2] = (Math.random()-0.5) * 10;
+  }
+  const geom2 = new THREE.BufferGeometry();
+  geom2.setAttribute('position', new THREE.BufferAttribute(positions2, 3));
+  const points2 = new THREE.Points(geom2, mat2);
+  scene.add(points2);
+
+  // mouse interactivity
+  let mouseX = 0, mouseY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = (e.clientX / window.innerWidth) - 0.5;
+    mouseY = (e.clientY / window.innerHeight) - 0.5;
+  });
+
+  function resize(){
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize);
+
+  function animate(){
+    requestAnimationFrame(animate);
+    const t = performance.now() * 0.0001;
+    points.rotation.y = t * 0.5 + mouseX * 0.15;
+    points.rotation.x = t * 0.3 + mouseY * 0.1;
+    points2.rotation.y = -t * 0.3 - mouseX * 0.08;
+    points2.rotation.x = t * 0.2 - mouseY * 0.08;
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+
+/* ============================================
+   3. CUSTOM CURSOR
+   ============================================ */
+(function initCursor(){
+  if (window.innerWidth < 900) return;
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  const text = document.getElementById('cursorText');
+  if (!dot || !ring) return;
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+    text.style.left = mx + 'px';
+    text.style.top = my + 'px';
+  });
+  function loop(){
+    rx += (mx - rx) * 0.22;
+    ry += (my - ry) * 0.22;
+    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  // hover state
+  const hoverables = document.querySelectorAll('a, button, .flip, .toc-card, .madkhal-tab, .metric, .quote-card, [data-cursor], .accordion summary');
+  hoverables.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.classList.add('hover');
+      dot.classList.add('hover');
+      const t = el.getAttribute('data-cursor');
+      if (t){ text.textContent = t; text.classList.add('show'); }
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.classList.remove('hover');
+      dot.classList.remove('hover');
+      text.classList.remove('show');
+    });
+  });
+})();
+
+/* ============================================
+   4. NAV SCROLL + READING PROGRESS
+   ============================================ */
+(function navProgress(){
+  const nav = document.getElementById('nav');
+  const rp  = document.getElementById('rp');
+  function update(){
+    const y = window.scrollY;
+    if (nav) nav.classList.toggle('scrolled', y > 60);
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    if (rp) rp.style.width = Math.min(100, (y / h) * 100) + '%';
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
+/* ============================================
+   5. GSAP REVEAL ON SCROLL
+   ============================================ */
+(function reveals(){
+  const els = document.querySelectorAll('.reveal');
+  if (typeof IntersectionObserver === 'undefined'){
+    els.forEach(e => e.classList.add('in')); return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+  els.forEach(e => io.observe(e));
+})();
+
+/* ============================================
+   6. FLIP CARDS (click toggle for touch)
+   ============================================ */
+document.querySelectorAll('.flip').forEach(card => {
+  card.addEventListener('click', () => card.classList.toggle('active'));
+});
+
+/* ============================================
+   7. ISLAMIC TABS
+   ============================================ */
+(function tabs(){
+  const tabs = document.querySelectorAll('.madkhal-tab');
+  const panes = document.querySelectorAll('.madkhal-pane');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const id = tab.getAttribute('data-tab');
+      tabs.forEach(t => t.classList.remove('active'));
+      panes.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      const target = document.querySelector('.madkhal-pane[data-pane="'+id+'"]');
+      if (target) target.classList.add('active');
+    });
+  });
+})();
+
+/* ============================================
+   8. FIGURE STYLE QUIZ
+   ============================================ */
+(function quiz(){
+  const QUESTIONS = [
+    { text: '« Ma solitude ne date pas d’hier. »', figs: ['Litote','Hyperbole','Métaphore','Anaphore'], correct: 0, why: 'Litote : on dit moins ("ne date pas d’hier") pour suggérer plus (solitude très ancienne).' },
+    { text: '« Le soleil en robe d’or s’attardait à l’horizon. »', figs: ['Comparaison','Personnification','Métonymie','Oxymore'], correct: 1, why: 'Personnification : le soleil reçoit des attributs humains (robe, s’attarder).' },
+    { text: '« Condamné à mort ! Condamné à mort ! »', figs: ['Gradation','Anaphore','Énumération','Antithèse'], correct: 1, why: 'Anaphore : répétition identique en début, obsédante.' },
+    { text: '« Sombre, désert, désespéré. »', figs: ['Antithèse','Gradation','Périphrase','Métaphore'], correct: 1, why: 'Gradation ascendante : intensité croissante de l’abattement.' },
+    { text: '« Elle me jeta dans un coin comme un paquet. »', figs: ['Métaphore','Personnification','Comparaison','Hyperbole'], correct: 2, why: 'Comparaison avec l’outil "comme" — déshumanisation de l’enfant.' },
+    { text: '« Ma mémoire était une cire fraîche. »', figs: ['Métaphore','Comparaison','Litote','Périphrase'], correct: 0, why: 'Métaphore : identification sans outil — la mémoire devient cire.' },
+    { text: '« Eau bouillante et eau glacée »', figs: ['Oxymore','Antithèse','Gradation','Énumération'], correct: 1, why: 'Antithèse : deux termes opposés rapprochés (chaud / froid).' },
+    { text: '« Le roi des animaux »', figs: ['Métonymie','Périphrase','Hyperbole','Personnification'], correct: 1, why: 'Périphrase : on dit en plusieurs mots ce qu’un seul nommerait (le lion).' },
+    { text: '« Obscure clarté » (Corneille)', figs: ['Antithèse','Oxymore','Gradation','Métaphore'], correct: 1, why: 'Oxymore : deux mots contraires soudés (obscur + clarté).' },
+    { text: '« La machine est en marche. » (Antigone)', figs: ['Métaphore','Personnification','Litote','Hyperbole'], correct: 0, why: 'Métaphore mécanique : la tragédie devient dispositif autonome.' }
+  ];
+  let idx = 0, score = 0, answered = false;
+  const text = document.getElementById('quizText');
+  const opts = document.getElementById('quizOpts');
+  const fb = document.getElementById('quizFeedback');
+  const next = document.getElementById('quizNext');
+  const counter = document.getElementById('quizCounter');
+  const scoreV = document.getElementById('quizScoreVal');
+  if (!text || !opts || !next) return;
+
+  function render(){
+    answered = false;
+    const q = QUESTIONS[idx];
+    text.textContent = q.text;
+    counter.textContent = 'Question ' + (idx+1) + ' / ' + QUESTIONS.length;
+    opts.innerHTML = '';
+    fb.classList.remove('show'); fb.innerHTML = '';
+    next.disabled = true;
+    q.figs.forEach((f, i) => {
+      const b = document.createElement('button');
+      b.textContent = f;
+      b.addEventListener('click', () => answer(i));
+      opts.appendChild(b);
+    });
+    scoreV.textContent = score + ' / ' + idx;
+  }
+  function answer(i){
+    if (answered) return;
+    answered = true;
+    const q = QUESTIONS[idx];
+    const buttons = opts.querySelectorAll('button');
+    buttons.forEach((b, j) => {
+      b.disabled = true;
+      if (j === q.correct) b.classList.add('correct');
+      else if (j === i) b.classList.add('wrong');
+    });
+    if (i === q.correct) score++;
+    fb.innerHTML = (i === q.correct ? '<b>Correct.</b> ' : '<b>Faux.</b> ') + q.why;
+    fb.classList.add('show');
+    next.disabled = false;
+    scoreV.textContent = score + ' / ' + (idx+1);
+  }
+  next.addEventListener('click', () => {
+    idx = (idx + 1) % QUESTIONS.length;
+    if (idx === 0) score = 0;
+    render();
+  });
+  render();
+})();
+
+/* ============================================
+   9. PARALLAX BOOKS IN HERO (subtle)
+   ============================================ */
+(function bookParallax(){
+  const books = document.querySelectorAll('.hero-books .book');
+  const container = document.querySelector('.hero-books');
+  if (!container || window.innerWidth < 900) return;
+  container.addEventListener('mousemove', e => {
+    const r = container.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    const y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    books.forEach((b, i) => {
+      const depth = (i + 1) * 8;
+      b.style.transition = 'transform .3s cubic-bezier(0.16,1,0.3,1)';
+      const base = b.classList.contains('b3') ? 'translate(-50%,-50%)' : '';
+      const rot  = b.classList.contains('b1') ? 'rotate(-12deg)' : (b.classList.contains('b2') ? 'rotate(10deg)' : 'rotate(-3deg)');
+      b.style.transform = `${base} ${rot} translate(${x * depth}px, ${y * depth}px)`;
+    });
+  });
+  container.addEventListener('mouseleave', () => {
+    books.forEach(b => { b.style.transform = ''; });
+  });
+})();
+
+/* ============================================
+   10. SMOOTH ANCHOR FALLBACK (in case Lenis fails)
+   ============================================ */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    if (id.length < 2) return;
+    const el = document.querySelector(id);
+    if (!el) return;
+    e.preventDefault();
+    if (lenis && typeof lenis.scrollTo === 'function') {
+      lenis.scrollTo(el, { offset: -20, duration: 1.5 });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+/* ============================================
+   11. HERO H1 LINE ENTRY ANIMATION
+   ============================================ */
+window.addEventListener('load', () => {
+  const lines = document.querySelectorAll('.hero h1 .line span');
+  lines.forEach((l, i) => {
+    l.style.transform = 'translateY(110%)';
+    l.style.display = 'inline-block';
+    l.style.transition = 'transform 1.1s cubic-bezier(0.16,1,0.3,1) ' + (0.2 + i * 0.12) + 's';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      l.style.transform = 'translateY(0)';
+    }));
+  });
+});
+</script>
+
+</body>
+</html>
+
